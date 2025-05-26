@@ -1,21 +1,16 @@
 ---
-title: explain clusters to business
+title: Explain clusters to business with Altair and Shapley values
 date: 2020-04-23
 created_at: 2020-04-23T10:44:22.941081
-last_modified: 2020-04-23T10:44:22.941087
+last_modified: 2020-04-24T08:44:22.941087
 ---
+
 # Explain clusters to business with Altair and Shapley values
 > Everyone that calls herselve a data scientist has at least clustered the Iris dataset. This notebook goes beyond the classical dimension reduction and clustering. I gives you two extra superpowerS to explain the resulting clusters to your client. 
 - First: I'll show how we can add extra insight by using interactive charts made with interactive graphs in Altair.
 - Second I explain and show how to derive important clues from Shap values by training a classification model on the clustering result. With the Altair and shap libraries in your datascience toolbelt, you will excel at the clustering tasks thrown at you.
 
-- toc:true
-- branch: master
-- badges: true
-- comments: true
-- author: Lode Nachtergaele
 - image: pca_cluster_altair_view.png
-- categories: [datascience, python, clustering, altair, shap]
 
 The data is a set of about 5000 wines from the UCI Machine learning Repository. The dataset is related to the white variants of the Portuguese "Vinho Verde" wine. There are 11 features that describe chemical characteristics of the wines. The task is to find clusters of wine that are in a way similar to each other. By reducing the 5000 wines to a small number of groups of wine, you can give strategic advise to your business by generalising per cluster instead of per wine.
 
@@ -1926,7 +1921,6 @@ Cluster 2 contains wines with:
 - low pH (opposite of cluster 1)
 - low density (opposite of cluster 0)
 
-
 # How is the quality of the whines in each cluster ?
 
 
@@ -2100,4 +2094,5 @@ We see that the quality has a similar distribution in each cluster.
 ```
 
 ```
+
 <!-- more -->
