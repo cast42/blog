@@ -23,7 +23,7 @@ There’s a temptation to tell the happier version of technological change backw
 
 The chronology gets in the way. Italian humanists were already hunting down classical texts and arguing about how to educate future citizens well before Gutenberg printed his Bible in the mid-fifteenth century. In [*Inventing the Renaissance*](https://press.uchicago.edu/ucp/books/book/chicago/I/bo246135916.html), Ada Palmer asks how later generations turned centuries of uneven change into a tidy story about the dawn of a golden age.
 
-One small object makes the contribution of printing much clearer to me. In Venice in 1501, Aldus Manutius published [an edition of Virgil in italic type, small enough to fit in a pocket](https://www.cabinet.ox.ac.uk/node/7034).
+One small object makes the contribution of printing much clearer to me. In Venice in 1501, Aldus Manutius published [an edition of Virgil in italic type, small enough to fit in a pocket](https://www.univ.ox.ac.uk/news/the-aldine-press-and-its-printing-innovations/).
 
 Think of the decisions behind that book. Which text would someone want to carry around? How much could you fit on a small page and still have it be legible? Could you find enough readers to sell several thousand copies of a Latin poet?
 
