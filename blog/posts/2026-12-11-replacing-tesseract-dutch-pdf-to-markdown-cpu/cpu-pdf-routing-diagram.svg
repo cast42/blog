@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 680" width="1240" height="680" role="img" aria-labelledby="diagram-title diagram-desc">
-  <title id="diagram-title">Local CPU PDF-to-Markdown: Benchmark Architecture and Production Routing</title>
-  <desc id="diagram-desc">Diagram showing how incoming PDF pages are triaged with pypdfium2 and routed across the five benchmarked CPU pipelines into RAG-ready Markdown.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 720" width="1260" height="720" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Local CPU PDF-to-Markdown: Six-Engine Benchmark Map and Tiered Routing</title>
+  <desc id="diagram-desc">Diagram showing how incoming PDF pages are triaged with Firecrawl pdf-inspector and routed across simple fast-exit, Tier 1 ONNX layout/table parsers, and Tier 2 VLM escalation into RAG-ready Markdown.</desc>
   <defs>
     <style>
       .bg { fill: #f8fafc; }
@@ -13,11 +13,15 @@
       .badge-text { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 10.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.04em; }
       .edge-label { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 11.5px; font-weight: 600; }
       .arrow { stroke: #64748b; stroke-width: 2.2; fill: none; }
+      .arrow-amber { stroke: #b45309; stroke-width: 2.4; fill: none; }
       .arrow-fast { stroke: #0e7490; stroke-width: 2.4; fill: none; }
       .arrow-vlm { stroke: #4f46e5; stroke-width: 2.4; fill: none; }
     </style>
     <marker id="head-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="head-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
     </marker>
     <marker id="head-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7490"/>
@@ -28,127 +32,137 @@
   </defs>
 
   <!-- Canvas -->
-  <rect class="bg" width="1240" height="680" rx="14"/>
+  <rect class="bg" width="1260" height="720" rx="14"/>
 
   <!-- Header -->
-  <text class="title" x="32" y="42">Local CPU PDF-to-Markdown: Benchmark Map &amp; Production Routing</text>
-  <text class="subtitle" x="32" y="66">How the five evaluated CPU pipelines map onto a tiered ingestion architecture for RAG (no GPU, no cloud APIs)</text>
+  <text class="title" x="32" y="42">Local CPU PDF-to-Markdown: Six-Engine Benchmark &amp; Tiered Routing</text>
+  <text class="subtitle" x="32" y="66">How all six evaluated CPU engines map onto a tiered RAG ingestion architecture (no GPU, no cloud APIs)</text>
 
-  <!-- LEFT COLUMN: Input & Triage -->
-  <rect x="32" y="102" width="212" height="128" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-  <rect x="32" y="102" width="212" height="28" rx="12" fill="#0f172a"/>
-  <rect x="32" y="118" width="212" height="12" fill="#0f172a"/>
-  <text class="badge-text" x="46" y="120">1. INPUT DOCUMENTS</text>
-  <text class="card-title" x="46" y="152">Real-World PDFs</text>
-  <text class="card-body" x="46" y="174">Multi-column reports,</text>
-  <text class="card-body" x="46" y="192">sparse tables, flowcharts,</text>
-  <text class="card-body" x="46" y="210">diacritics (ë, ï, é, ĳ)</text>
+  <!-- LEFT COLUMN: Input & Tier 0 Triage -->
+  <rect x="32" y="100" width="220" height="126" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="32" y="100" width="220" height="28" rx="12" fill="#0f172a"/>
+  <rect x="32" y="116" width="220" height="12" fill="#0f172a"/>
+  <text class="badge-text" x="46" y="118">1. INPUT DOCUMENTS</text>
+  <text class="card-title" x="46" y="150">Real-World PDFs</text>
+  <text class="card-body" x="46" y="172">Multi-column reports,</text>
+  <text class="card-body" x="46" y="190">sparse tables, flowcharts,</text>
+  <text class="card-body" x="46" y="208">diacritics (ë, ï, é, ĳ)</text>
 
   <!-- Arrow Input -> Triage -->
-  <line class="arrow" x1="138" y1="230" x2="138" y2="274" marker-end="url(#head-slate)"/>
+  <line class="arrow" x1="142" y1="226" x2="142" y2="268" marker-end="url(#head-slate)"/>
 
-  <!-- Triage Box -->
-  <rect x="32" y="278" width="212" height="154" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-  <rect x="32" y="278" width="212" height="28" rx="12" fill="#b45309"/>
-  <rect x="32" y="294" width="212" height="12" fill="#b45309"/>
-  <text class="badge-text" x="46" y="296">2. PAGE TRIAGE</text>
-  <text class="card-title" x="46" y="328">pypdfium2 Inspector</text>
-  <text class="card-body" x="46" y="350">• Born-digital vs. scan</text>
-  <text class="card-body" x="46" y="370">• Layout &amp; image density</text>
-  <text class="card-body" x="46" y="390">• Low-confidence check</text>
-  <text class="card-meta" x="46" y="416" fill="#92400e">BSD license · lightweight</text>
+  <!-- Tier 0 Triage Box (pdf-inspector) -->
+  <rect x="32" y="272" width="220" height="186" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <rect x="32" y="272" width="220" height="28" rx="12" fill="#b45309"/>
+  <rect x="32" y="288" width="220" height="12" fill="#b45309"/>
+  <text class="badge-text" x="46" y="290">2. TIER 0 TRIAGE (RUST)</text>
+  <text class="card-title" x="46" y="322">pdf-inspector (v1.27)</text>
+  <text class="card-meta" x="46" y="342" fill="#92400e">0.02 s/p · 360 MB · MIT</text>
+  <text class="card-body" x="46" y="366">• Detects text vs. scanned</text>
+  <text class="card-body" x="46" y="386">• Flags tables &amp; columns</text>
+  <text class="card-body" x="46" y="406">• Fast-exits simple pages</text>
+  <text class="card-body" x="46" y="426">• Escalates is_complex=True</text>
+
+  <!-- TOP FAST-EXIT LANE (Tier 0 direct) -->
+  <rect x="352" y="96" width="564" height="58" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text class="zone-label" x="370" y="118" fill="#92400e">TIER 0 FAST EXIT — CLEAN SINGLE-COLUMN NATIVE TEXT (is_complex = False)</text>
+  <text class="card-body" x="370" y="140">pdf-inspector emits Markdown directly in ~20 ms/page with zero ML models or OCR overhead</text>
 
   <!-- CENTER TOP: Tier 1 Fast CPU Path -->
-  <rect x="336" y="96" width="564" height="214" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
-  <text class="zone-label" x="354" y="120" fill="#0e7490">TIER 1 — FAST CPU PATH (STANDARD DIGITAL &amp; CLEAN SCANS)</text>
+  <rect x="352" y="172" width="564" height="206" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text class="zone-label" x="370" y="196" fill="#0e7490">TIER 1 — NEURAL LAYOUT &amp; TABLES (is_complex = True, MULTI-COLUMN / TABLES)</text>
 
   <!-- Docling Card -->
-  <rect x="354" y="134" width="258" height="160" rx="10" fill="#ffffff" stroke="#0e7490" stroke-width="2"/>
-  <rect x="368" y="146" width="102" height="20" rx="10" fill="#0e7490"/>
-  <text class="badge-text" x="379" y="160">DEFAULT PICK</text>
-  <text class="card-title" x="368" y="186">Docling + RapidOCR</text>
-  <text class="card-meta" x="368" y="206" fill="#0e7490">0.70 s/p · WER 0.192 · MIT</text>
-  <text class="card-body" x="368" y="228">• ONNX layout + TableFormer</text>
-  <text class="card-body" x="368" y="248">• Exact Markdown pipe tables</text>
-  <text class="card-body" x="368" y="268">• 1.4–2.4 GB peak RAM</text>
-  <text class="card-body" x="368" y="286">• Permissive enterprise license</text>
+  <rect x="370" y="210" width="258" height="154" rx="10" fill="#ffffff" stroke="#0e7490" stroke-width="2"/>
+  <rect x="384" y="220" width="102" height="20" rx="10" fill="#0e7490"/>
+  <text class="badge-text" x="395" y="234">DEFAULT PICK</text>
+  <text class="card-title" x="384" y="260">Docling + RapidOCR</text>
+  <text class="card-meta" x="384" y="280" fill="#0e7490">0.70 s/p · WER 0.192 · MIT</text>
+  <text class="card-body" x="384" y="302">• ONNX layout + TableFormer</text>
+  <text class="card-body" x="384" y="320">• Exact Markdown pipe tables</text>
+  <text class="card-body" x="384" y="338">• 1.4–2.4 GB peak RAM</text>
+  <text class="card-body" x="384" y="356">• Permissive enterprise license</text>
 
   <!-- LiteParse Card -->
-  <rect x="626" y="134" width="258" height="160" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
-  <rect x="640" y="146" width="90" height="20" rx="10" fill="#0284c7"/>
-  <text class="badge-text" x="651" y="160">HIGH SPEED</text>
-  <text class="card-title" x="640" y="186">LiteParse + OCRia-nano</text>
-  <text class="card-meta" x="640" y="206" fill="#0369a1">0.17 s/p · 100% diacritics</text>
-  <text class="card-body" x="640" y="228">• Rust + 32M ONNX (v1.5.0)</text>
-  <text class="card-body" x="640" y="248">• Reads raster map callouts</text>
-  <text class="card-body" x="640" y="268">• Minor OCR &amp; table quirks</text>
-  <text class="card-body" x="640" y="286">• Open RAIL-M (&lt;$2M free)</text>
+  <rect x="642" y="210" width="258" height="154" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+  <rect x="656" y="220" width="90" height="20" rx="10" fill="#0284c7"/>
+  <text class="badge-text" x="667" y="234">HIGH SPEED</text>
+  <text class="card-title" x="656" y="260">LiteParse + OCRia-nano</text>
+  <text class="card-meta" x="656" y="280" fill="#0369a1">0.17 s/p · 100% diacritics</text>
+  <text class="card-body" x="656" y="302">• Rust + 32M ONNX (v1.5.0)</text>
+  <text class="card-body" x="656" y="320">• Reads raster map callouts</text>
+  <text class="card-body" x="656" y="338">• Minor OCR &amp; table quirks</text>
+  <text class="card-body" x="656" y="356">• Open RAIL-M (&lt;$2M free)</text>
 
   <!-- CENTER MIDDLE: Tier 2 Escalation Path -->
-  <rect x="336" y="330" width="564" height="156" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
-  <text class="zone-label" x="354" y="354" fill="#4338ca">TIER 2 — VISUAL ESCALATION (FLOWCHARTS, DARK CALLOUTS, HARD SCANS)</text>
+  <rect x="352" y="396" width="564" height="150" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text class="zone-label" x="370" y="420" fill="#4338ca">TIER 2 — VISUAL ESCALATION (FLOWCHARTS, DARK CALLOUTS, HARD SCANS)</text>
 
   <!-- LightOnOCR Card -->
-  <rect x="354" y="368" width="334" height="102" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
-  <text class="card-title" x="368" y="392">LightOnOCR-3-0.8B (GGUF / llama.cpp)</text>
-  <text class="card-meta" x="368" y="412" fill="#4338ca">3.9–9.9 s/p · WER 0.158 (B3W) · Apache 2.0</text>
-  <text class="card-body" x="368" y="434">• Sub-1B VLM with cleanest reading order</text>
-  <text class="card-body" x="368" y="454">• Accurate tables &amp; complex visual layouts</text>
+  <rect x="370" y="434" width="334" height="98" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+  <text class="card-title" x="384" y="458">LightOnOCR-3-0.8B (GGUF / llama.cpp)</text>
+  <text class="card-meta" x="384" y="478" fill="#4338ca">3.9–9.9 s/p · WER 0.158 (B3W) · Apache 2.0</text>
+  <text class="card-body" x="384" y="500">• Sub-1B VLM with cleanest reading order</text>
+  <text class="card-body" x="384" y="518">• Accurate tables &amp; complex visual layouts</text>
 
   <!-- Arrow LightOnOCR -> Post-process -->
-  <line class="arrow-vlm" x1="688" y1="419" x2="716" y2="419" marker-end="url(#head-indigo)"/>
+  <line class="arrow-vlm" x1="704" y1="483" x2="732" y2="483" marker-end="url(#head-indigo)"/>
 
   <!-- Post-process Card -->
-  <rect x="720" y="368" width="164" height="102" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
-  <text class="card-title" x="734" y="392">Post-Process</text>
-  <text class="card-body" x="734" y="416">• Strip &lt;think&gt; tags</text>
-  <text class="card-body" x="734" y="436">• Convert HTML</text>
-  <text class="card-body" x="734" y="454">  &lt;table&gt; → MD</text>
+  <rect x="736" y="434" width="164" height="98" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+  <text class="card-title" x="750" y="458">Post-Process</text>
+  <text class="card-body" x="750" y="480">• Strip &lt;think&gt; tags</text>
+  <text class="card-body" x="750" y="500">• Convert HTML</text>
+  <text class="card-body" x="750" y="518">  &lt;table&gt; → MD</text>
 
   <!-- CENTER BOTTOM: Ruled Out for Structured RAG -->
-  <rect x="336" y="508" width="564" height="142" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="6,4"/>
-  <text class="zone-label" x="354" y="532" fill="#be123c">BENCHMARKED — AVOID FOR STRUCTURED RAG MARKDOWN</text>
+  <rect x="352" y="564" width="564" height="134" rx="14" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text class="zone-label" x="370" y="588" fill="#be123c">BENCHMARKED — AVOID FOR STRUCTURED RAG MARKDOWN</text>
 
   <!-- Tesseract Card -->
-  <rect x="354" y="546" width="258" height="86" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
-  <text class="card-title" x="368" y="570">Tesseract 5 (Baseline)</text>
-  <text class="card-meta" x="368" y="590" fill="#be123c">0.50–0.75 s/p · 0 tables</text>
-  <text class="card-body" x="368" y="612">Scrambles columns &amp; numbers</text>
+  <rect x="370" y="602" width="258" height="82" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+  <text class="card-title" x="384" y="624">Tesseract 5 (Baseline)</text>
+  <text class="card-meta" x="384" y="644" fill="#be123c">0.50–0.75 s/p · 0 tables</text>
+  <text class="card-body" x="384" y="666">Scrambles columns &amp; numbers</text>
 
   <!-- Kreuzberg Card -->
-  <rect x="626" y="546" width="258" height="86" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
-  <text class="card-title" x="640" y="570">Kreuzberg (Rust)</text>
-  <text class="card-meta" x="640" y="590" fill="#be123c">0.01–0.17 s/p · 0 tables</text>
-  <text class="card-body" x="640" y="612">Ultra-fast plain text; raw order</text>
+  <rect x="642" y="602" width="258" height="82" rx="10" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+  <text class="card-title" x="656" y="624">Kreuzberg (Rust)</text>
+  <text class="card-meta" x="656" y="644" fill="#be123c">0.01–0.17 s/p · 0 tables</text>
+  <text class="card-body" x="656" y="666">Ultra-fast plain text; raw order</text>
 
   <!-- RIGHT COLUMN: RAG Output -->
-  <rect x="970" y="182" width="238" height="196" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <rect x="970" y="182" width="238" height="28" rx="12" fill="#15803d"/>
-  <rect x="970" y="198" width="238" height="12" fill="#15803d"/>
-  <text class="badge-text" x="986" y="200">3. STRUCTURED OUTPUT</text>
-  <text class="card-title" x="986" y="234">RAG-Ready Markdown</text>
-  <text class="card-body" x="986" y="258">✓ Clean reading order</text>
-  <text class="card-body" x="986" y="278">✓ Aligned numeric tables</text>
-  <text class="card-body" x="986" y="298">✓ Intact Dutch diacritics</text>
-  <text class="card-body" x="986" y="318">✓ Preserved headings</text>
-  <text class="card-body" x="986" y="338">✓ Verifiable citations</text>
+  <rect x="988" y="196" width="240" height="196" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <rect x="988" y="196" width="240" height="28" rx="12" fill="#15803d"/>
+  <rect x="988" y="212" width="240" height="12" fill="#15803d"/>
+  <text class="badge-text" x="1004" y="214">3. STRUCTURED OUTPUT</text>
+  <text class="card-title" x="1004" y="248">RAG-Ready Markdown</text>
+  <text class="card-body" x="1004" y="272">✓ Clean reading order</text>
+  <text class="card-body" x="1004" y="292">✓ Aligned numeric tables</text>
+  <text class="card-body" x="1004" y="312">✓ Intact Dutch diacritics</text>
+  <text class="card-body" x="1004" y="332">✓ Preserved headings</text>
+  <text class="card-body" x="1004" y="352">✓ Verifiable citations</text>
 
   <!-- Arrow Output -> RAG Index -->
-  <line class="arrow" x1="1089" y1="378" x2="1089" y2="424" marker-end="url(#head-slate)"/>
+  <line class="arrow" x1="1108" y1="392" x2="1108" y2="438" marker-end="url(#head-slate)"/>
 
-  <rect x="970" y="428" width="238" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-  <text class="card-title" x="986" y="458">Chunking &amp; Indexing</text>
-  <text class="card-body" x="986" y="480">Structure-aware chunking,</text>
-  <text class="card-body" x="986" y="498">embeddings, &amp; LLM retrieval</text>
+  <rect x="988" y="442" width="240" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text class="card-title" x="1004" y="472">Chunking &amp; Indexing</text>
+  <text class="card-body" x="1004" y="494">Structure-aware chunking,</text>
+  <text class="card-body" x="1004" y="512">embeddings, &amp; LLM retrieval</text>
 
-  <!-- ROUTING ARROWS: Triage -> Tier 1 & Tier 2 -->
-  <path class="arrow-fast" d="M 244 330 L 286 330 L 286 202 L 332 202" marker-end="url(#head-cyan)"/>
-  <text class="edge-label" x="252" y="192" fill="#0e7490">Standard</text>
+  <!-- ROUTING ARROWS: Triage -> Tier 0 / Tier 1 / Tier 2 -->
+  <path class="arrow-amber" d="M 252 320 L 290 320 L 290 125 L 348 125" marker-end="url(#head-amber)"/>
+  <text class="edge-label" x="296" y="116" fill="#92400e">Simple</text>
 
-  <path class="arrow-vlm" d="M 244 382 L 286 382 L 286 419 L 332 419" marker-end="url(#head-indigo)"/>
-  <text class="edge-label" x="252" y="438" fill="#4338ca">Complex</text>
+  <path class="arrow-fast" d="M 252 365 L 302 365 L 302 275 L 348 275" marker-end="url(#head-cyan)"/>
+  <text class="edge-label" x="296" y="266" fill="#0e7490">Complex</text>
 
-  <!-- ROUTING ARROWS: Tier 1 & Tier 2 -> RAG Output -->
-  <path class="arrow-fast" d="M 900 202 L 934 202 L 934 252 L 966 252" marker-end="url(#head-cyan)"/>
-  <path class="arrow-vlm" d="M 900 419 L 934 419 L 934 312 L 966 312" marker-end="url(#head-indigo)"/>
+  <path class="arrow-vlm" d="M 252 415 L 290 415 L 290 483 L 348 483" marker-end="url(#head-indigo)"/>
+  <text class="edge-label" x="296" y="502" fill="#4338ca">Visual</text>
+
+  <!-- ROUTING ARROWS: Tier 0 / Tier 1 / Tier 2 -> RAG Output -->
+  <path class="arrow-amber" d="M 916 125 L 952 125 L 952 246 L 984 246" marker-end="url(#head-amber)"/>
+  <path class="arrow-fast" d="M 916 275 L 984 275" marker-end="url(#head-cyan)"/>
+  <path class="arrow-vlm" d="M 916 483 L 952 483 L 952 316 L 984 316" marker-end="url(#head-indigo)"/>
 </svg>
