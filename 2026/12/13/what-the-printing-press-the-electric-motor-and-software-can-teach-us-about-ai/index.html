@@ -1,0 +1,1052 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Three lessons from technological change, from pocket editions of Virgil to the US productivity boom, and three possible futures for work with AI.">
+      
+      
+      
+        <link rel="canonical" href="https://cast42.github.io/blog/2026/12/13/what-the-printing-press-the-electric-motor-and-software-can-teach-us-about-ai/">
+      
+      
+        <link rel="prev" href="../../11/replacing-tesseract-for-dutch-pdf-to-markdown-on-cpu-in-rag-pipelines/">
+      
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>What the Printing Press, the Electric Motor and Software Can Teach Us About AI - Blog of cast42</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#what-the-printing-press-the-electric-motor-and-software-can-teach-us-about-ai" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Blog of cast42" class="md-header__button md-logo" aria-label="Blog of cast42" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Blog of cast42
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              What the Printing Press, the Electric Motor and Software Can Teach Us About AI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden="">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Blog of cast42" class="md-nav__button md-logo" aria-label="Blog of cast42" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Blog of cast42
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+    
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://cast42.github.io/blog/feed_rss_updated.xml" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RSS feed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2022/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2020/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2020
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categories
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Categories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/hello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-the-printing-press-and-a-pocket-edition-of-virgil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The printing press and a pocket edition of Virgil
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-electric-motor-and-the-uneven-spread-of-industrialisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The electric motor and the uneven spread of industrialisation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-computers-software-and-the-search-for-productivity-in-gdp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Computers, software and the search for productivity in GDP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Computers, software and the search for productivity in GDP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-can-we-already-measure-for-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can we already measure for AI?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#three-possible-futures-for-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three possible futures for work
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Three possible futures for work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario-1-mild-disruption-the-job-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 1. Mild disruption — the job changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-2-moderate-disruption-people-have-to-change-occupations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 2. Moderate disruption — people have to change occupations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-3-transformative-disruption-wages-lose-their-central-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario 3. Transformative disruption — wages lose their central role
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-first-sign-id-look-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The first sign I’d look for
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../.." class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"></path></svg>
+                        <time datetime="2026-12-13 00:00:00+00:00" class="md-ellipsis">Dec 13, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"></path></svg>
+                          <span class="md-ellipsis">
+                            
+                              10 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+  <nav class="md-tags">
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:ai" class="md-tag">ai</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:economics" class="md-tag">economics</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:flanders" class="md-tag">flanders</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:history" class="md-tag">history</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:productivity" class="md-tag">productivity</a>
+      
+    
+  </nav>
+
+
+
+<h1 id="what-the-printing-press-the-electric-motor-and-software-can-teach-us-about-ai">What the Printing Press, the Electric Motor and Software Can Teach Us About AI<a class="headerlink" href="#what-the-printing-press-the-electric-motor-and-software-can-teach-us-about-ai" title="Permanent link">¶</a></h1>
+<p>I think AI will probably change society as profoundly as the printing press, the electric motor and computers running software did. I’m much less sure when we’ll see that change in the GDP figures, or whether the people doing the work today will be the ones who benefit.</p>
+<p>To get a better sense of what to expect, I want to look at three earlier technological shifts. Ada Palmer’s history of the Renaissance helps explain why so much remained to be invented after Gutenberg. Historian Maarten Van Ginderachter’s account of industrialisation in Flanders shows how unevenly the gains can spread. And the economists who tried to measure what computers and software contributed to economic growth give us a way to think about the numbers we’re seeing for AI.</p>
+<p>Then I’ll use three scenarios economist Alex Imas discusses with Hannah Fry to speculate about what might happen to our jobs.</p>
+<!-- more -->
+
+<h2 id="1-the-printing-press-and-a-pocket-edition-of-virgil">1. The printing press and a pocket edition of Virgil<a class="headerlink" href="#1-the-printing-press-and-a-pocket-edition-of-virgil" title="Permanent link">¶</a></h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../2026-12-13-what-history-can-teach-us-about-ai/printing-press-ecosystem.jpg" data-title="From Gutenberg's quiet workshop with unsold folio volumes to bustling Renaissance book fairs, news pamphlets, and everyday readers" data-desc-position="bottom"><img alt="From Gutenberg's quiet workshop with unsold folio volumes to bustling Renaissance book fairs, news pamphlets, and everyday readers" src="../../../../2026-12-13-what-history-can-teach-us-about-ai/printing-press-ecosystem.jpg"></a></p>
+<p>There’s a temptation to tell the happier version of technological change backwards. Start with the Renaissance, look for a big invention that explains it, and there’s Gutenberg.</p>
+<p>The chronology gets in the way. Italian humanists were already hunting down classical texts and arguing about how to educate future citizens well before Gutenberg printed his Bible in the mid-fifteenth century. In <a href="https://press.uchicago.edu/ucp/books/book/chicago/I/bo246135916.html"><em>Inventing the Renaissance</em></a>, Ada Palmer asks how later generations turned centuries of uneven change into a tidy story about the dawn of a golden age.</p>
+<p>One small object makes the contribution of printing much clearer to me. In Venice in 1501, Aldus Manutius published <a href="https://www.univ.ox.ac.uk/news/the-aldine-press-and-its-printing-innovations/">an edition of Virgil in italic type, small enough to fit in a pocket</a>.</p>
+<p>Think of the decisions behind that book. Which text would someone want to carry around? How much could you fit on a small page and still have it be legible? Could you find enough readers to sell several thousand copies of a Latin poet?</p>
+<p>Aldus had an audience because generations of humanists had made reading Virgil an important part of an education. His compact editions, in turn, gave readers more occasions to read. I like that the influence runs both ways. A culture of reading helped shape the technology that would spread it.</p>
+<p>If you’d measured the impact of the press by timing how long it took to copy a manuscript, you’d have missed the reader carrying Virgil on a journey. <strong>Some of the most interesting uses of a technology have to be invented after the technology itself.</strong></p>
+<h2 id="2-the-electric-motor-and-the-uneven-spread-of-industrialisation">2. The electric motor and the uneven spread of industrialisation<a class="headerlink" href="#2-the-electric-motor-and-the-uneven-spread-of-industrialisation" title="Permanent link">¶</a></h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../2026-12-13-what-history-can-teach-us-about-ai/factory-electrification-layout.jpg" data-title="Three stages of factory electrification: a multi-story steam factory driven by shafts and belts, the same shaft-and-belt layout with a single drop-in electric motor, and a bright single-story unit-drive factory arranged around workflow" data-desc-position="bottom"><img alt="Three stages of factory electrification: a multi-story steam factory driven by shafts and belts, the same shaft-and-belt layout with a single drop-in electric motor, and a bright single-story unit-drive factory arranged around workflow" src="../../../../2026-12-13-what-history-can-teach-us-about-ai/factory-electrification-layout.jpg"></a></p>
+<p>Paul David’s <a href="https://www.jstor.org/stable/pdf/2006600.pdf"><em>The Dynamo and the Computer</em></a> describes a similar puzzle on the factory floor. A steam engine drove machinery through a system of shafts and belts. Replace the engine with one big electric motor and you could keep the shafts, the belts and the arrangement of machines.</p>
+<p>Give individual machines their own motors and a different question becomes interesting. If a partly finished product has to go from a lathe to a drill, why not put the drill next to the lathe?</p>
+<p>Now the path the product takes through the factory can determine where the machines go. Getting that benefit means figuring out a better layout and moving heavy equipment. You can see why the owner of a working factory might wait until it was time to build a new one.</p>
+<p>But what happens to the people still working the old way while someone else builds a better factory?</p>
+<p>An earlier episode in the industrialisation of Flanders shows how little time they might have. It happened decades before electric motors reached factories, when British mills mechanised the spinning of flax.</p>
+<p>In the first half of the nineteenth century, many families in rural East and West Flanders pieced together a living from two sources. They farmed a small plot of land and supplemented what it yielded by spinning flax or weaving linen at home. If the harvest was poor, at least there was money coming in from the textile work.</p>
+<p>By around 1830, British mills could produce large quantities of cheap yarn. In Flanders, <a href="https://www.canonvanvlaanderen.be/events/de-aardappelcrisis/">nearly 220,000 women still spun by hand at home</a>. The price they could get for their work fell.</p>
+<p>Then, in 1845, potato blight struck.</p>
+<p>What I find so unsettling about the story Maarten Van Ginderachter tells in <a href="https://www.de-lage-landen.com/article/in-arm-vlaanderen-zit-de-negentiende-eeuwse-keuterboer-diep-in-de-stront/"><em>Arm Vlaanderen</em></a> is how the two sources of income fit together. Just when a family most needed cash to buy food, the work that had provided that cash was paying less. Hunger and disease killed an estimated <a href="https://www.canonvanvlaanderen.be/events/de-aardappelcrisis/">44,000 people in Belgium between 1845 and 1847, about 30,000 of them in those two provinces</a>.</p>
+<p>It would be a stretch to blame those deaths on a spinning machine. It would also be hard to understand why the same crop disease hit some regions so much harder without knowing something about the price of yarn.</p>
+<p><strong>Competition can travel faster than opportunity.</strong> A merchant could change suppliers much more easily than a family could move, learn a trade and find work in an industrial town.</p>
+<p>A Flemish spinner could feel the impact of a British machine in her weekly earnings without ever seeing one.</p>
+<h2 id="3-computers-software-and-the-search-for-productivity-in-gdp">3. Computers, software and the search for productivity in GDP<a class="headerlink" href="#3-computers-software-and-the-search-for-productivity-in-gdp" title="Permanent link">¶</a></h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../2026-12-13-what-history-can-teach-us-about-ai/office-computing-evolution.jpg" data-title="Three eras of office work: a 1980s typewriter office with rows of desks and filing cabinets, the same rigid office layout retrofitted with bulky 1990s CRT desktop PCs, and a sunlit contemporary coffee bar where people work on laptops with headphones" data-desc-position="bottom"><img alt="Three eras of office work: a 1980s typewriter office with rows of desks and filing cabinets, the same rigid office layout retrofitted with bulky 1990s CRT desktop PCs, and a sunlit contemporary coffee bar where people work on laptops with headphones" src="../../../../2026-12-13-what-history-can-teach-us-about-ai/office-computing-evolution.jpg"></a></p>
+<p>Suppose I install new software and finish in half an hour what used to take me a full hour. How much does GDP go up?</p>
+<p>Possibly by nothing at all. If I spend the other half hour waiting for a colleague to approve the result, we still deliver the same amount of work in the same working day.</p>
+<p>Economists face a second problem when they look at the whole economy. Real GDP can grow simply because more people are working. To see whether we’re getting more out of each hour of work, one useful measure is <strong>real GDP divided by total hours worked</strong>, a measure of labour productivity.</p>
+<p><a href="https://www.brookings.edu/wp-content/uploads/2016/07/2000a_bpea_jorgenson.pdf">Dale Jorgenson and Kevin Stiroh</a> did this calculation for the US private economy. Their figures in table 3 show why the distinction matters.</p>
+<table>
+<thead>
+<tr>
+<th>Average annual growth</th>
+<th style="text-align: right;">1990–1995</th>
+<th style="text-align: right;">1995–1998</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real private domestic output</td>
+<td style="text-align: right;">2.74%</td>
+<td style="text-align: right;">4.73%</td>
+</tr>
+<tr>
+<td>Hours worked</td>
+<td style="text-align: right;">1.37%</td>
+<td style="text-align: right;">2.36%</td>
+</tr>
+<tr>
+<td>Output per hour</td>
+<td style="text-align: right;">1.37%</td>
+<td style="text-align: right;">2.37%</td>
+</tr>
+</tbody>
+</table>
+<p>Output growth accelerated by almost two percentage points. Roughly half of that acceleration came from people working more hours in total. The other half came from faster growth in output per hour.</p>
+<p>How much credit should computers get? Jorgenson and Stiroh found two important contributions from IT. Firms invested in more computing equipment and software per worker, and the industries making computers became much more efficient themselves. You’d miss that second effect entirely if you only surveyed companies about how they used their PCs.</p>
+<p>There’s also a reason why the first effect took time. <a href="https://ideas.repec.org/a/aea/jecper/v14y2000i4p23-48.html">Erik Brynjolfsson and Lorin Hitt</a> found that the returns to IT depended in part on how companies reorganised work and who got to make decisions. That sounds familiar after looking at the layout of an electrified factory.</p>
+<p>There’s a measurement problem here that I recognise from software development. Suppose a team spends a month turning a manual release procedure into an automated deployment pipeline. Count features shipped per developer that month and the team looks less productive. Where in that calculation did we put the pipeline?</p>
+<p>That missing investment is at the heart of what Brynjolfsson, Daniel Rock and Chad Syverson call the <a href="https://www.aeaweb.org/doi/10.1257/mac.20180386">productivity J-curve</a>. When the investment goes unrecorded, measured productivity growth can look too low while people build the system and too high later when they reap the benefits. A slow month alone tells us very little about whether the pipeline will ever pay for itself.</p>
+<h3 id="what-can-we-already-measure-for-ai">What can we already measure for AI?<a class="headerlink" href="#what-can-we-already-measure-for-ai" title="Permanent link">¶</a></h3>
+<p>We have some unusually good evidence on what happens inside one company. In <a href="https://academic.oup.com/qje/article/140/2/889/7990658"><em>Generative AI at Work</em></a>, Erik Brynjolfsson, Danielle Li and Lindsey Raymond found that customer support agents with access to an AI assistant resolved 15% more issues per hour on average. Less experienced agents gained the most.</p>
+<p>Zoom out to the whole economy and even the units change. <a href="https://academic.oup.com/economicpolicy/article/40/121/13/7728473">Daron Acemoglu</a> estimates at most a 0.66% increase in total factor productivity over ten years under his assumptions. <a href="https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html">Filippucci and colleagues at the OECD</a> estimate that AI could add 0.4 to 1.3 percentage points to <strong>annual</strong> labour productivity growth in G7 economies with high exposure and widespread adoption.</p>
+<p>The first estimate asks how much more we could produce with the same labour and capital over a decade. The second asks how much faster output per hour worked might grow each year, including the contribution of investment. The 15% gain in customer support could coexist with either estimate. It tells us what happened to one task in one company. Even if we knew exactly how fast GDP would grow, we’d still have a question to answer. What happens to the next person who applies for a job in customer support?</p>
+<h2 id="three-possible-futures-for-work">Three possible futures for work<a class="headerlink" href="#three-possible-futures-for-work" title="Permanent link">¶</a></h2>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../2026-12-13-what-history-can-teach-us-about-ai/ai-three-futures.jpg" data-title="Three possible futures for work with AI in a Flemish canal city: mild disruption in a collaborative software studio serving a local shopkeeper, moderate disruption with a young graduate holding applications outside a lean automated office looking across a bridge toward an industrial hub, and transformative disruption in a sunlit civic square with autonomous delivery pods behind a thriving post-wage commons" data-desc-position="bottom"><img alt="Three possible futures for work with AI in a Flemish canal city: mild disruption in a collaborative software studio serving a local shopkeeper, moderate disruption with a young graduate holding applications outside a lean automated office looking across a bridge toward an industrial hub, and transformative disruption in a sunlit civic square with autonomous delivery pods behind a thriving post-wage commons" src="../../../../2026-12-13-what-history-can-teach-us-about-ai/ai-three-futures.jpg"></a></p>
+<p>In <a href="https://www.youtube.com/watch?v=XIuZWuY_MB0">their conversation about AI, jobs and the future of the economy</a>, Hannah Fry asks Alex Imas which of his three scenarios he’d bet on. Imas prefers to work backwards. What would have to be true for each scenario to happen, and what evidence would tell us we’re heading that way?</p>
+<p>I’ll try that with a job I know better than customer support. Imagine someone in Ghent looking for their first job as a software developer.</p>
+<h3 id="scenario-1-mild-disruption-the-job-changes">Scenario 1. Mild disruption — the job changes<a class="headerlink" href="#scenario-1-mild-disruption-the-job-changes" title="Permanent link">¶</a></h3>
+<p>Our new developer gets hired. An AI assistant helps her navigate an unfamiliar codebase, write tests and work out why a build failed. By Friday she’s shipped a small fix that might otherwise have taken her two weeks.</p>
+<p>The important assumption here is that the company has plenty of useful software it couldn’t previously afford to build. Perhaps a small customer can finally justify the cost of connecting its ageing inventory system to its webshop. Cheaper development brings new customers through the door, and the company keeps hiring.</p>
+<p>I’d look for shorter times to a first successful release alongside steady recruitment of junior developers. I’d also keep an eye on how long those changes sit waiting for review. We may have put an electric motor on the old drive shaft.</p>
+<h3 id="scenario-2-moderate-disruption-people-have-to-change-occupations">Scenario 2. Moderate disruption — people have to change occupations<a class="headerlink" href="#scenario-2-moderate-disruption-people-have-to-change-occupations" title="Permanent link">¶</a></h3>
+<p>This time, the company’s existing developers can handle all the work its customers need. When a junior developer leaves, nobody replaces her. Our applicant sends out forty CVs and discovers that most firms in the region want someone with five years of experience.</p>
+<p>Imas uses the example of telephone operators. New occupations can emerge even as an old one largely disappears. The difficult part is getting from one to the other within a working lifetime.</p>
+<p>Suppose companies now need people who can spend a day in a warehouse, figure out why the stock figures are wrong and decide which parts of the process to automate. A programming degree might help. So would several years of experience running a warehouse. Who pays our graduate while she acquires that experience?</p>
+<p>This is the scenario where I’d pay closest attention to <em>Arm Vlaanderen</em>. National employment could recover while a particular town or generation still struggles. I’d want to follow the same people for several years and see where they found work and what they earned.</p>
+<h3 id="scenario-3-transformative-disruption-wages-lose-their-central-role">Scenario 3. Transformative disruption — wages lose their central role<a class="headerlink" href="#scenario-3-transformative-disruption-wages-lose-their-central-role" title="Permanent link">¶</a></h3>
+<p>Now suppose AI can also investigate the inventory problem, agree on a solution with the customer and take responsibility for keeping the system running. Suppose something similar happens across most of the economy. In Imas’s most radical scenario, the market value of human labour approaches zero.</p>
+<p>Our graduate could retrain repeatedly and still find few people willing to pay for her time. Meanwhile, the software company might serve thousands of new customers at very little additional cost. GDP per hour worked could look spectacular.</p>
+<p>How does she share in that prosperity? Imas discusses giving more people a stake in the capital that generates it. Imagine she had received a share in a diversified investment fund at birth. In this scenario, the dividends from that fund might matter more to her standard of living than her first salary. How large a stake she owns, and who finances it, become central political questions.</p>
+<h2 id="the-first-sign-id-look-for">The first sign I’d look for<a class="headerlink" href="#the-first-sign-id-look-for" title="Permanent link">¶</a></h2>
+<p>My guess is that we’ll see the first two scenarios side by side for quite a while. The same software company could win dozens of small businesses as first-time customers and still close its graduate recruitment programme. It all depends on whether demand grows as fast as the team’s capacity to deliver.</p>
+<p>Fry asks whether the things slowing AI down might actually help by giving us time to adapt. I think the Flemish spinners would have had a good follow-up question. <strong>Who gets the extra time?</strong></p>
+<p>If I could add one chart to the next report on AI and productivity, I’d plot the number of people starting their first paid job in each occupation, broken down by region. I’d be especially interested in places where output per hour is rising while the number of beginners is falling.</p>
+<p>That’s where I’d go looking for the next story. Who’s going to train the experienced developer that every company wants to hire in five years?</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+<h2 id="__comments">Comments</h2>
+
+<script src="https://giscus.app/client.js" data-repo="cast42/blog" data-repo-id="R_kgDOOJebsw" data-category="General" data-category-id="DIC_kwDOOJebs84CoLBb" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" crossorigin="anonymous" async="">
+    </script>
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight", "search.suggest", "header.autohide"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

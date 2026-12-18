@@ -1,0 +1,1441 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Benchmarking six local CPU-only PDF-to-Markdown pipelines—Tesseract 5, Docling + RapidOCR, LightOnOCR-3-0.8B, LiteParse + OCRia-nano-1.5, Kreuzberg, and Firecrawl pdf-inspector—on real Flemish government PDFs for RAG ingestion.">
+      
+      
+      
+        <link rel="canonical" href="https://cast42.github.io/blog/2026/12/11/replacing-tesseract-for-dutch-pdf-to-markdown-on-cpu-in-rag-pipelines/">
+      
+      
+        <link rel="prev" href="../../../10/02/small-measurement-errors-very-different-growth-curves/">
+      
+      
+        <link rel="next" href="../../13/what-the-printing-press-the-electric-motor-and-software-can-teach-us-about-ai/">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Replacing Tesseract for Dutch PDF-to-Markdown on CPU in RAG Pipelines - Blog of cast42</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#replacing-tesseract-for-dutch-pdf-to-markdown-on-cpu-in-rag-pipelines" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Blog of cast42" class="md-header__button md-logo" aria-label="Blog of cast42" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Blog of cast42
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Replacing Tesseract for Dutch PDF-to-Markdown on CPU in RAG Pipelines
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden="">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Blog of cast42" class="md-nav__button md-logo" aria-label="Blog of cast42" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Blog of cast42
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+    
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://cast42.github.io/blog/feed_rss_updated.xml" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RSS feed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2022/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2020/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2020
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categories
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Categories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/hello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#the-architecture-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Architecture at a Glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-real-world-pdfs-break-rag-ingestion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Real-World PDFs Break RAG Ingestion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why Real-World PDFs Break RAG Ingestion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preserving-source-typos-in-ground-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preserving Source Typos in Ground Truth
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-six-local-cpu-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Six Local CPU Pipelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-evaluation-measures-rag-readiness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the Evaluation Measures RAG Readiness
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#benchmark-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Benchmark Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-actually-breaks-inside-the-markdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Actually Breaks Inside the Markdown
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What Actually Breaks Inside the Markdown">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tesseract-5-fast-plain-text-broken-rag-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Tesseract 5: Fast Plain Text, Broken RAG Input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-docling-rapidocr-onnx-best-all-around-cpu-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Docling + RapidOCR (ONNX): Best All-Around CPU Default
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-lightonocr-3-08b-gguf-cleanest-visual-reading-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. LightOnOCR-3-0.8B (GGUF): Cleanest Visual Reading Order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-liteparse-ocria-nano-15-fastest-structured-cpu-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. LiteParse + OCRia-nano-1.5: Fastest Structured CPU Parser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-kreuzberg-rust-fastest-plain-text-extractor-weak-layout-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Kreuzberg (Rust): Fastest Plain-Text Extractor, Weak Layout Reconstruction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-firecrawl-pdf-inspector-rust-best-triage-gate-mixed-on-complex-multi-column-pdfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Firecrawl pdf-inspector (Rust): Best Triage Gate, Mixed on Complex Multi-Column PDFs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-playbook-for-forward-deployed-engineers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Playbook for Forward Deployed Engineers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../.." class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"></path></svg>
+                        <time datetime="2026-12-11 00:00:00+00:00" class="md-ellipsis">Dec 11, 2026</time>
+                      </div>
+                    </li>
+                    
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 13h1.5v2.82l2.44 1.41-.75 1.3L15 16.69zm4-5H5v11h4.67c-.43-.91-.67-1.93-.67-3a7 7 0 0 1 7-7c1.07 0 2.09.24 3 .67zM5 21a2 2 0 0 1-2-2V5c0-1.11.89-2 2-2h1V1h2v2h8V1h2v2h1a2 2 0 0 1 2 2v6.1c1.24 1.26 2 2.99 2 4.9a7 7 0 0 1-7 7c-1.91 0-3.64-.76-4.9-2zm11-9.85A4.85 4.85 0 0 0 11.15 16c0 2.68 2.17 4.85 4.85 4.85A4.85 4.85 0 0 0 20.85 16c0-2.68-2.17-4.85-4.85-4.85"></path></svg>
+                          <time datetime="2026-12-18 00:00:00+00:00" class="md-ellipsis">Dec 18, 2026</time>
+                        </div>
+                      </li>
+                    
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"></path></svg>
+                          <span class="md-ellipsis">
+                            
+                              13 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+  <nav class="md-tags">
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:docling" class="md-tag">docling</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:kreuzberg" class="md-tag">kreuzberg</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:lightonocr" class="md-tag">lightonocr</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:liteparse" class="md-tag">liteparse</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:markdown" class="md-tag">markdown</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:ocr" class="md-tag">ocr</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:pdf" class="md-tag">pdf</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:pdf-inspector" class="md-tag">pdf-inspector</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:python" class="md-tag">python</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:rag" class="md-tag">rag</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:tesseract" class="md-tag">tesseract</a>
+      
+    
+  </nav>
+
+
+
+<h1 id="replacing-tesseract-for-dutch-pdf-to-markdown-on-cpu-in-rag-pipelines">Replacing Tesseract for Dutch PDF-to-Markdown on CPU in RAG Pipelines<a class="headerlink" href="#replacing-tesseract-for-dutch-pdf-to-markdown-on-cpu-in-rag-pipelines" title="Permanent link">¶</a></h1>
+<p>When you deploy a RAG pipeline inside a customer environment, document ingestion fails long before retrieval or prompting. Customer PDFs rarely arrive as clean, single-column text. They arrive with multi-column layouts, sparse numeric tables, rotated margin headers, and visual flowcharts—and in regulated or on-prem deployments, you often have to parse them locally on plain CPUs with no GPU cluster and no cloud OCR API.</p>
+<p>For years, <strong>Tesseract</strong> was the default CPU fallback. On December 10, 2026, LlamaIndex released <a href="https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5">OCRia-nano-1.5</a>—a 32M-parameter local OCR and layout model inside LiteParse that claims structured tables and 26+ pages per second on CPU. That release—alongside fast Rust native-text extractors like Firecrawl's <a href="https://github.com/firecrawl/pdf-inspector">pdf-inspector</a>—was the right moment to benchmark six local CPU pipelines head-to-head and answer a practical engineering question: <strong>which CPU-only parser should replace Tesseract when your downstream consumer is a RAG chunker and an LLM?</strong></p>
+<!-- more -->
+
+<p>To test this without synthetic toy documents, I built a reproducible Python harness (<a href="https://github.com/cast42/dutch-pdf-ocr-poc">cast42/dutch-pdf-ocr-poc</a>) and evaluated six local CPU approaches against manually verified ground-truth Markdown on two real Flemish government PDFs.</p>
+<h2 id="the-architecture-at-a-glance">The Architecture at a Glance<a class="headerlink" href="#the-architecture-at-a-glance" title="Permanent link">¶</a></h2>
+<p>The benchmark compares six distinct parser families—classical LSTM OCR, pure-Rust stream extraction, layout-aware Rust native extraction (<code>pdf-inspector</code>), ONNX layout-plus-table pipelines, and a sub-1B vision-language model (VLM). For forward deployed engineers, the useful takeaway is not just which single binary scores highest, but how these engines map onto a tiered CPU ingestion pipeline:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../2026-12-11-replacing-tesseract-dutch-pdf-to-markdown-cpu/cpu-pdf-routing-diagram.svg" data-title="Six-engine benchmark map and tiered CPU PDF-to-Markdown routing architecture for RAG" data-desc-position="bottom"><img alt="Six-engine benchmark map and tiered CPU PDF-to-Markdown routing architecture for RAG" src="../../../../2026-12-11-replacing-tesseract-dutch-pdf-to-markdown-cpu/cpu-pdf-routing-diagram.svg"></a></p>
+<p>Before looking at the benchmark numbers, it helps to see <em>why</em> real government and enterprise PDFs break naive ingestion pipelines.</p>
+<h2 id="why-real-world-pdfs-break-rag-ingestion">Why Real-World PDFs Break RAG Ingestion<a class="headerlink" href="#why-real-world-pdfs-break-rag-ingestion" title="Permanent link">¶</a></h2>
+<p>A RAG pipeline depends on three properties that plain OCR ignores: <strong>reading order</strong> (so chunks do not splice unrelated sentences), <strong>table structure</strong> (so row-and-column alignment survives chunking), and <strong>character fidelity</strong> (in Dutch, losing diacritics such as <code>ë</code>, <code>ï</code>, <code>é</code>, and <code>ĳ</code> degrades both lexical search and entity matching).</p>
+<p>I selected two public Flemish government PDFs that pack those failure modes into ten real pages:</p>
+<ol>
+<li><strong>B3W Infofiche — <em>Bodemverdichting bij grasland</em> (2 pages):</strong> A <a href="https://www.b3w.vlaanderen.be/files/Kennispunt/Bodembewerking/Bodemverdichting/Infofiche-Bodemverdichting-op-grasland-2.pdf">two-column agricultural factsheet</a> with numbered sections (1–6), nested bullet lists connected by inline visual arrows (<code>→</code>), Dutch diacritics (<code>poriën</code>, <code>à</code>, <code>potentiële</code>, <code>risico's</code>), a compact citation footer, and a branching Yes/No decision flowchart on page 2.</li>
+<li><strong>Sport Vlaanderen — <em>Factsheet SportKompas</em> (8 pages):</strong> An <a href="https://publicaties.vlaanderen.be/view-file/73798">editorial report</a> with two-column prose flowing across column breaks, rotated vertical sidebar headers (<code>KENNISPLATFORM SPORT VLAANDEREN</code>), three dense multi-year numeric tables (<code>Tabel 1–3</code>, 2017–2024) containing empty cells, <code>&lt;5</code> privacy-suppressed values, thousands separators (<code>2.113</code>, <code>2.350</code>), and percentages, plus a raster map infographic (<code>Afbeelding 1</code>) and dark-blue callout boxes with white text.</li>
+</ol>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../2026-12-11-replacing-tesseract-dutch-pdf-to-markdown-cpu/pdf-parsing-traps.png" data-title="Four visual parsing traps extracted from the two benchmark PDFs: two-column prose with a rotated sidebar, a raster map with embedded province totals, a sparse multi-year numeric table, and a branching decision flowchart" data-desc-position="bottom"><img alt="Four visual parsing traps extracted from the two benchmark PDFs: two-column prose with a rotated sidebar, a raster map with embedded province totals, a sparse multi-year numeric table, and a branching decision flowchart" src="../../../../2026-12-11-replacing-tesseract-dutch-pdf-to-markdown-cpu/pdf-parsing-traps.png"></a></p>
+<p>Every panel above corresponds to a concrete RAG failure:</p>
+<ul>
+<li><strong>Panel 1 (Two-column flow + rotated sidebar):</strong> A parser that scans left-to-right merges column 1 and column 2 into incoherent sentences and injects vertical margin gibberish into the chunk.</li>
+<li><strong>Panel 2 (Numbers inside a raster map):</strong> Layout parsers that emit <code>&lt;!-- image --&gt;</code> drop the province totals (<code>9.859</code>, <code>6.606</code>, <code>12.922</code>) unless OCR runs on the graphic itself.</li>
+<li><strong>Panel 3 (Sparse numeric tables):</strong> Missing cells cause column shifts, and single-token OCR errors (<code>481</code> → <code>zen</code>) let an LLM cite fabricated numbers with full confidence.</li>
+<li><strong>Panel 4 (Visual flowcharts):</strong> Spatial arrows encode conditional rules (<code>&gt;10 cm</code> → <em>Diepwoelen</em>, <code>0–10 cm</code> → <em>Oppervlakkige graslandbeluchting</em>). Flattening the boxes into raw text destroys the logic.</li>
+</ul>
+<h3 id="preserving-source-typos-in-ground-truth">Preserving Source Typos in Ground Truth<a class="headerlink" href="#preserving-source-typos-in-ground-truth" title="Permanent link">¶</a></h3>
+<p>I transcribed and visually verified every page of both PDFs into reference Markdown (<code>data/ground_truth_md/</code>). That review turned up three typos printed inside the official published PDFs: <code>bodemconditites</code> (B3W page 1) and <code>bodemverichting</code> (B3W page 2 footer), plus <code>vierde leerlaar</code> (SportKompas page 1).</p>
+<p>I kept those typos in the ground truth. An OCR engine should transcribe what appears on the page; silently correcting the ground truth would penalize faithful extractors. In production RAG, note that VLM parsers sometimes "auto-correct" source typos—helpful for general search, risky for legal or audit workflows that require verbatim fidelity.</p>
+<h2 id="the-six-local-cpu-pipelines">The Six Local CPU Pipelines<a class="headerlink" href="#the-six-local-cpu-pipelines" title="Permanent link">¶</a></h2>
+<p>All six pipelines ran locally on the same Mac CPU with no external APIs or GPU offloading. For enterprise deployments, licensing matters as much as accuracy, so I included each stack's license alongside its architecture:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Track</th>
+<th style="text-align: left;">Engine / Model</th>
+<th style="text-align: left;">Architecture</th>
+<th style="text-align: left;">License</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Baseline</strong></td>
+<td style="text-align: left;"><strong>Tesseract 5</strong> (<code>nld+eng</code>)</td>
+<td style="text-align: left;">Classic LSTM OCR via <code>pytesseract</code> + <code>pypdfium2</code></td>
+<td style="text-align: left;">Apache 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Track A</strong></td>
+<td style="text-align: left;"><strong>Docling + RapidOCR</strong> (<code>onnxruntime</code>)</td>
+<td style="text-align: left;">Layout detector + <code>TableFormer</code> (fast mode) + ONNX OCR</td>
+<td style="text-align: left;">MIT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Track B</strong></td>
+<td style="text-align: left;"><strong><code>LightOnOCR-3-0.8B</code></strong> (<code>llama.cpp</code> GGUF)</td>
+<td style="text-align: left;">End-to-end 0.8B VLM (<code>Q8_0</code> + <code>mmproj</code>) via <code>llama-mtmd-cli</code></td>
+<td style="text-align: left;">Apache 2.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Track C</strong></td>
+<td style="text-align: left;"><strong>LlamaIndex <code>LiteParse</code> (<code>2.23.3</code>) + <a href="https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5"><code>OCRia-nano-1.5</code></a></strong></td>
+<td style="text-align: left;">Rust-backed local parser + 32M-parameter ONNX OCR &amp; <code>LayoutNet</code> / <code>TableNet</code></td>
+<td style="text-align: left;">Apache 2.0 (<code>LiteParse</code>) + modified Open RAIL-M (weights; free under $2M rev/funding)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Track D</strong></td>
+<td style="text-align: left;"><strong>Kreuzberg</strong> (<code>4.10.4</code>)</td>
+<td style="text-align: left;">Pure-Rust extraction engine with Markdown export + modular Tesseract / PaddleOCR backends</td>
+<td style="text-align: left;">MIT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Track E</strong></td>
+<td style="text-align: left;"><strong>Firecrawl <a href="https://github.com/firecrawl/pdf-inspector"><code>pdf-inspector</code></a></strong> (<code>1.27.2</code>)</td>
+<td style="text-align: left;">Pure-Rust PDF classifier + layout-aware native text &amp; dual-mode table extractor (optional selective OCR)</td>
+<td style="text-align: left;">MIT</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-the-evaluation-measures-rag-readiness">How the Evaluation Measures RAG Readiness<a class="headerlink" href="#how-the-evaluation-measures-rag-readiness" title="Permanent link">¶</a></h2>
+<p>Each run logs accuracy, structure, latency, and memory:</p>
+<ul>
+<li><strong>CER &amp; WER:</strong> Character and Word Error Rate computed with <code>jiwer</code> after whitespace normalization (lower is better; <code>0.000</code> is an exact match). <em>Caveat:</em> string-edit metrics penalize valid structural differences. Emitting an HTML <code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;</code> block instead of a Markdown <code>| ... |</code> pipe table inflates CER even when every cell value is exact.</li>
+<li><strong>Diacritics:</strong> Recall on Dutch diacritic characters (<code>ë</code>, <code>ï</code>, <code>é</code>, <code>è</code>, <code>ê</code>, <code>ü</code>, <code>ö</code>, <code>ä</code>, <code>ĳ</code>).</li>
+<li><strong>Headings / Lists / Tables:</strong> Counts of Markdown headings (<code>#</code>), list items, and Markdown or HTML tables—a quick check for whether the parser preserves hierarchy for structure-aware chunking.</li>
+<li><strong>Load (s), Med (s/p), P95 (s/p):</strong> Cold-start initialization time plus median and 95th-percentile latency in seconds per page.</li>
+<li><strong>Peak RSS (MB):</strong> Peak resident memory of the Python process via <code>psutil</code>. For <code>lightonocr</code>, <code>llama-mtmd-cli</code> runs as a child process, so its ~0.8–1.2 GB weight footprint sits outside the Python parent RSS.</li>
+</ul>
+<h2 id="benchmark-results">Benchmark Results<a class="headerlink" href="#benchmark-results" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pipeline</th>
+<th style="text-align: left;">Document</th>
+<th style="text-align: right;">CER</th>
+<th style="text-align: right;">WER</th>
+<th style="text-align: right;">Diacritics</th>
+<th style="text-align: right;">Headings</th>
+<th style="text-align: right;">Lists</th>
+<th style="text-align: right;">Tables</th>
+<th style="text-align: right;">Load (s)</th>
+<th style="text-align: right;">Med (s/p)</th>
+<th style="text-align: right;">P95 (s/p)</th>
+<th style="text-align: right;">Peak RSS (MB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>tesseract</strong></td>
+<td style="text-align: left;"><code>b3w-infofiche</code> (2p)</td>
+<td style="text-align: right;">0.240</td>
+<td style="text-align: right;">0.350</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">444.9</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>tesseract</strong></td>
+<td style="text-align: left;"><code>sportkompas</code> (8p)</td>
+<td style="text-align: right;">0.350</td>
+<td style="text-align: right;">0.485</td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">455.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>docling</strong></td>
+<td style="text-align: left;"><code>b3w-infofiche</code> (2p)</td>
+<td style="text-align: right;">0.297</td>
+<td style="text-align: right;">0.382</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">8.53*</td>
+<td style="text-align: right;">8.53*</td>
+<td style="text-align: right;">1401.3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>docling</strong></td>
+<td style="text-align: left;"><code>sportkompas</code> (8p)</td>
+<td style="text-align: right;"><strong>0.220</strong></td>
+<td style="text-align: right;"><strong>0.192</strong></td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;"><strong>0.70</strong></td>
+<td style="text-align: right;"><strong>0.70</strong></td>
+<td style="text-align: right;">2445.8</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>lightonocr</strong></td>
+<td style="text-align: left;"><code>b3w-infofiche</code> (2p)</td>
+<td style="text-align: right;"><strong>0.196</strong></td>
+<td style="text-align: right;"><strong>0.158</strong></td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">9.88</td>
+<td style="text-align: right;">13.90</td>
+<td style="text-align: right;">364.1**</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>lightonocr</strong></td>
+<td style="text-align: left;"><code>sportkompas</code> (8p)</td>
+<td style="text-align: right;">0.667***</td>
+<td style="text-align: right;">0.603***</td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">3.91</td>
+<td style="text-align: right;">12.21</td>
+<td style="text-align: right;">267.3**</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>liteparse</strong> (<code>1.5.0</code>)</td>
+<td style="text-align: left;"><code>b3w-infofiche</code> (2p)</td>
+<td style="text-align: right;">0.295</td>
+<td style="text-align: right;">0.367</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">625.0</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>liteparse</strong> (<code>1.5.0</code>)</td>
+<td style="text-align: left;"><code>sportkompas</code> (8p)</td>
+<td style="text-align: right;">0.360</td>
+<td style="text-align: right;">0.355</td>
+<td style="text-align: right;"><strong>100.0%</strong></td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4****</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">1779.6</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>kreuzberg</strong> (<code>4.10.4</code>)</td>
+<td style="text-align: left;"><code>b3w-infofiche</code> (2p)</td>
+<td style="text-align: right;">0.413</td>
+<td style="text-align: right;">0.538</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">387.1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>kreuzberg</strong> (<code>4.10.4</code>)</td>
+<td style="text-align: left;"><code>sportkompas</code> (8p)</td>
+<td style="text-align: right;">0.468</td>
+<td style="text-align: right;">0.611</td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;"><strong>0.01</strong></td>
+<td style="text-align: right;"><strong>0.01</strong></td>
+<td style="text-align: right;">399.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>pdf-inspector</strong> (<code>1.27.2</code>)</td>
+<td style="text-align: left;"><code>b3w-infofiche</code> (2p)</td>
+<td style="text-align: right;">0.460</td>
+<td style="text-align: right;">0.574</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1*****</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;"><strong>0.02</strong></td>
+<td style="text-align: right;"><strong>0.02</strong></td>
+<td style="text-align: right;"><strong>356.1</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>pdf-inspector</strong> (<code>1.27.2</code>)</td>
+<td style="text-align: left;"><code>sportkompas</code> (8p)</td>
+<td style="text-align: right;">0.251</td>
+<td style="text-align: right;">0.469</td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;"><strong>362.7</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>*Docling's <code>8.53 s/p</code> on the 2-page PDF includes one-time layout and <code>TableFormer</code> warm-up; once warmed up on the 8-page report, latency drops to <code>0.70 s/p</code>.</em><br>
+<em>**Python parent RSS only; the <code>llama-mtmd-cli</code> subprocess uses ~0.8–1.2 GB separately.</em><br>
+<em>***Inflated by HTML <code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;</code> tags vs. Markdown pipe tables in ground truth (plus <code>&lt;think&gt;</code> and image placeholders); the extracted table numbers themselves are exact.</em><br>
+<em>****3 real tables plus 1 extra table extracted from the province callouts inside the page-2 map graphic.</em><br>
+<em>*****False-positive table: heuristic table detection turned the two-column numbered list on page 1 into a 3-column Markdown table.</em></p>
+<h2 id="what-actually-breaks-inside-the-markdown">What Actually Breaks Inside the Markdown<a class="headerlink" href="#what-actually-breaks-inside-the-markdown" title="Permanent link">¶</a></h2>
+<p>Aggregate error rates hide the exact defects that poison retrieval. Inspecting the generated Markdown shows how each engine behaves when its output enters a chunker:</p>
+<h3 id="1-tesseract-5-fast-plain-text-broken-rag-input">1. Tesseract 5: Fast Plain Text, Broken RAG Input<a class="headerlink" href="#1-tesseract-5-fast-plain-text-broken-rag-input" title="Permanent link">¶</a></h3>
+<p>Tesseract runs at <code>0.50–0.75 s/page</code> inside ~450 MB of RAM and preserves Dutch diacritics well on clean prose. On structured documents, it fails every requirement for RAG:</p>
+<ul>
+<li><strong>Zero document hierarchy:</strong> <code>0</code> headings and <code>0</code> tables across both PDFs, leaving a chunker with no structural split boundaries.</li>
+<li><strong>Scrambled two-column reading order:</strong> Tesseract reads across both columns line by line:<blockquote>
+<p><em>"Tussen 2017 en 2024 namen meer dan 48.000 schoolkinderen. Bij de drie andere provincies kinderen deel aan een SportKompas-sessie. ligt het participatietotaal..."</em></p>
+</blockquote>
+</li>
+<li><strong>Corrupted table values:</strong> Province names vanish and numbers turn into noise (<code>481</code> → <code>zen</code>, <code>2.113</code> → <code>2183</code>, <code>48182</code> → <code>aa1s2</code>).</li>
+<li><strong>Margin and symbol artifacts:</strong> The rotated sidebar turns into <code>NIUAONYYIA LYOdS WUOALVTIJSINNDI</code>, and <code>I DO</code> / <code>I LIKE</code> become <code>| DO</code> / <code>| LIKE</code>.</li>
+</ul>
+<p>Indexing that output guarantees silent numerical hallucinations downstream.</p>
+<h3 id="2-docling-rapidocr-onnx-best-all-around-cpu-default">2. Docling + RapidOCR (ONNX): Best All-Around CPU Default<a class="headerlink" href="#2-docling-rapidocr-onnx-best-all-around-cpu-default" title="Permanent link">¶</a></h3>
+<p>On the 8-page <code>sportkompas</code> report, Docling achieved the <strong>lowest WER (<code>0.192</code>)</strong> at <strong><code>0.70 s/page</code></strong>—nearly matching Tesseract's throughput while emitting clean Markdown headings, hyperlinks, and <strong>all three multi-year tables with exact cell alignment and numbers</strong>.</p>
+<p>Two operational trade-offs remain:</p>
+<ul>
+<li><strong>Memory footprint:</strong> Peak RSS reached <code>1.4–2.4 GB</code>, so size CPU worker containers accordingly (and keep a warm worker pool to amortize the one-time <code>TableFormer</code> startup).</li>
+<li><strong>Rule-based edge cases:</strong> Docling interleaved one two-column paragraph on page 3 and skipped the white text inside the dark-blue sport callouts on page 4 (<code>&lt;!-- image --&gt;</code>).</li>
+</ul>
+<h3 id="3-lightonocr-3-08b-gguf-cleanest-visual-reading-order">3. LightOnOCR-3-0.8B (GGUF): Cleanest Visual Reading Order<a class="headerlink" href="#3-lightonocr-3-08b-gguf-cleanest-visual-reading-order" title="Permanent link">¶</a></h3>
+<p>Even under 1B parameters, <code>LightOnOCR-3-0.8B</code> handled visual layout better than every rule-based pipeline:</p>
+<ul>
+<li><strong>Lowest error on the 2-page infographic:</strong> <code>CER 0.196</code>, <code>WER 0.158</code>, <code>100%</code> diacritics, and clean bullet lists.</li>
+<li><strong>Intact reading order and exact table numbers:</strong> On <code>sportkompas</code>, two-column prose stayed in order and every single number in <code>Tabel 1</code> matched ground truth.</li>
+</ul>
+<p>The trade-offs are engineering-solvable but real:</p>
+<ul>
+<li><strong>CPU latency:</strong> <code>3.9–9.9 s/page</code> (P95 <code>13.9 s/page</code>)—too slow for synchronous uploads, fine for async ingestion queues or targeted page escalation.</li>
+<li><strong>Lightweight post-processing required:</strong> You must strip <code>&lt;think&gt;</code> tags and convert HTML <code>&lt;table&gt;</code> blocks into Markdown pipe tables before feeding a Markdown-only chunker.</li>
+</ul>
+<h3 id="4-liteparse-ocria-nano-15-fastest-structured-cpu-parser">4. LiteParse + <code>OCRia-nano-1.5</code>: Fastest Structured CPU Parser<a class="headerlink" href="#4-liteparse-ocria-nano-15-fastest-structured-cpu-parser" title="Permanent link">¶</a></h3>
+<p>LlamaIndex's Rust + ONNX stack (<code>liteparse 2.23.3</code> with <code>ocria-nano@1.5.0</code>) processed the 8-page report in <strong><code>1.36s</code> total (<code>0.17 s/page</code>)</strong>—roughly 4× faster than Docling and 3× faster than Tesseract. It was also the only pipeline to reach <strong>100% diacritics on both PDFs</strong> and the only one to extract the province callouts from the page-2 map (<code>Afbeelding 1</code>) into a Markdown table.</p>
+<p>Upgrading from <code>1.0.1</code> to <code>1.5.0</code> fixed several earlier issues: <code>Tabel 1</code> became a clean, exact Markdown pipe table, map OCR improved (<code>Oost-Vlaanderen</code> and <code>Limburg</code> read cleanly and Cyrillic artifacts disappeared), WER dropped by 7+ points, and peak RSS fell by ~540 MB.</p>
+<p>Three rough edges remain for FDEs evaluating it for production:</p>
+<ul>
+<li><strong>Small-model OCR slips:</strong> On the map graphic, <code>Vlaams-Brabant</code> became <code>Maams-Brabant</code>.</li>
+<li><strong>Inconsistent table formatting:</strong> <code>Tabel 2</code> fell back to HTML <code>&lt;table&gt;</code> with a merged <code>&lt;th colspan="2"&gt;</code> header, and one short two-column intro sentence on page 3 was interleaved.</li>
+<li><strong>License gate:</strong> <code>LiteParse</code> itself is Apache 2.0, but the <code>OCRia-nano-1.5</code> weights use a <strong>modified Open RAIL-M license</strong>—free for personal, research, and commercial use under $2M annual revenue or funding, with a commercial agreement required above that threshold or for competing parsing services. Clear this with customer legal before deploying at enterprise scale.</li>
+</ul>
+<h3 id="5-kreuzberg-rust-fastest-plain-text-extractor-weak-layout-reconstruction">5. Kreuzberg (Rust): Fastest Plain-Text Extractor, Weak Layout Reconstruction<a class="headerlink" href="#5-kreuzberg-rust-fastest-plain-text-extractor-weak-layout-reconstruction" title="Permanent link">¶</a></h3>
+<p>Written in Rust with native Python bindings under an MIT license, <strong>Kreuzberg</strong> finished the 8-page report in <strong><code>0.06s</code> (<code>0.01 s/page</code>)</strong> at <strong><code>~399 MB</code> peak RSS</strong>—17× faster than LiteParse and 70× faster than Docling. It even surfaced the PDF's embedded accessibility alt-text.</p>
+<p>Without a neural layout or table model on born-digital pages, however, its Markdown output broke down for RAG:</p>
+<ul>
+<li><strong>Raw PDF content-stream order:</strong> On page 1, the footer link appeared before <code>1. Situering</code>, and the <code>Factsheet</code> title landed at the bottom.</li>
+<li><strong>No table reconstruction:</strong> <code>0</code> tables detected across <code>sportkompas</code>.</li>
+<li><strong>Noisy Markdown tokens:</strong> Hyphenated phrases like <code>I LIKE- en het I DO-rapport</code> turned into stray list items (<code>- \-</code>), and wrapped lines became <code>###</code> headings (<code>58</code> headings total, pushing WER to <code>0.611</code>).</li>
+</ul>
+<p>Use Kreuzberg when you need ultra-fast, low-memory text extraction for keyword indexing or pre-filtering—not when your RAG pipeline needs structured Markdown tables and clean section hierarchy.</p>
+<h3 id="6-firecrawl-pdf-inspector-rust-best-triage-gate-mixed-on-complex-multi-column-pdfs">6. Firecrawl <code>pdf-inspector</code> (Rust): Best Triage Gate, Mixed on Complex Multi-Column PDFs<a class="headerlink" href="#6-firecrawl-pdf-inspector-rust-best-triage-gate-mixed-on-complex-multi-column-pdfs" title="Permanent link">¶</a></h3>
+<p>Built in pure Rust under an MIT license, <strong><code>pdf-inspector</code> (<code>1.27.2</code>)</strong> was the <strong>lightest pipeline in the benchmark (<code>356–363 MB</code> peak RSS)</strong> and nearly matched Kreuzberg's speed at <strong><code>0.02 s/page</code></strong> (<code>0.03s</code> for <code>b3w-infofiche</code>, <code>0.16s</code> for <code>sportkompas</code>) with zero cold-start load time. Unlike Kreuzberg, it runs coordinate-aware layout analysis and dual-mode table detection directly on PDF drawing and text operators.</p>
+<p>That design paid off visibly on <code>sportkompas</code>, where <code>pdf-inspector</code> posted the <strong>second-lowest CER (<code>0.251</code>)</strong>—right behind Docling (<code>0.220</code>) and ahead of both LiteParse (<code>0.360</code>) and Tesseract (<code>0.350</code>):</p>
+<ul>
+<li><strong>Exact <code>Tabel 1</code> reconstruction:</strong> Every province, year, <code>&lt;5</code> marker, and total (<code>48182</code>) aligned cleanly in a Markdown pipe table.</li>
+<li><strong>Recovered dark-background callouts:</strong> It extracted both top-7 sport lists on pages 4–5 (<code>Rope skipping</code> through <code>Padel</code>) that Docling skipped as <code>&lt;!-- image --&gt;</code>.</li>
+<li><strong>Actionable complexity signals:</strong> <code>extract_pages_markdown()</code> classified both PDFs as <code>text_based</code> (<code>confidence: 1.0</code>, <code>pages_needing_ocr: []</code>) while accurately flagging <code>is_complex: True</code> and listing the exact pages containing tables and multi-column layouts.</li>
+</ul>
+<p>On visually dense pages, however, heuristic layout and table rules still fail in ways that silently corrupt RAG chunks:</p>
+<ul>
+<li><strong>False-positive tables and merged columns (<code>b3w-infofiche</code>):</strong> On page 1, the heuristic table detector turned the two-column numbered list (sections 1–4) into a 3-column Markdown table. On page 2, it merged sections 5 and 6 across columns (<code>#### 5. Gebruik vaste rijpaden 6. Beweid minder intensief</code>) and flattened the decision flowchart, pushing <code>b3w</code> CER/WER to <code>0.460 / 0.574</code>.</li>
+<li><strong>Collapsed rows and absorbed prose (<code>Tabel 2</code> &amp; <code>Tabel 3</code>):</strong> On <code>sportkompas</code> page 3, <code>Tabel 2</code> merged adjacent year columns (<code>2018 2019</code>, <code>2020 2021</code>) and folded the <code>Brussels Hoofdstedelijk gewest</code> row into <code>Antwerpen</code>'s cells (<code>29 &lt;5</code>, <code>69 19</code>, <code>42% 16%</code>). <code>Tabel 3</code> absorbed the two-column paragraph above it into its header rows.</li>
+<li><strong>Rotated sidebar bleed-in and column interleaving:</strong> The vertical <code>KENNISPLATFORM SPORT VLAANDEREN</code> margin stamp broke into the middle of body sentences (<code>...de regio's **KENNISPLATFORM** implementatie...</code>), and the top two-column paragraph on page 2 interleaved across columns. Like Docling, it skipped the province numbers embedded in the page-2 raster map.</li>
+</ul>
+<p>For forward deployed engineers, <code>pdf-inspector</code> is <strong>not</strong> a drop-in replacement for Docling on complex, multi-column government PDFs—its heuristic table merges on <code>Tabel 2</code> are exactly the kind of silent numeric corruption you want to keep out of a vector store. Where it excels is <strong>one stage earlier in the pipeline</strong>: as a 20 ms/page Rust triage and fast-exit layer that converts clean, single-column native PDFs immediately and flags <code>is_complex: True</code> pages for Docling or a VLM.</p>
+<h2 id="deployment-playbook-for-forward-deployed-engineers">Deployment Playbook for Forward Deployed Engineers<a class="headerlink" href="#deployment-playbook-for-forward-deployed-engineers" title="Permanent link">¶</a></h2>
+<p><strong>Stop shipping Tesseract for PDF-to-Markdown in RAG pipelines.</strong> Keep Tesseract only when you need plain single-column text for legacy keyword search. For structured Markdown on CPU-only infrastructure, choose by your customer's constraints:</p>
+<ol>
+<li><strong>Tier 0 triage &amp; clean native-text fast exit (MIT): Firecrawl <code>pdf-inspector</code>.</strong> At <code>~0.02 s/page</code> and <code>~360 MB</code> RAM with zero ML dependencies, it classifies born-digital vs. scanned pages and flags <code>is_complex</code> (tables and multi-column layouts) in one pass. Let it handle clean single-column text PDFs directly, and route <code>is_complex == True</code> pages to Tier 1.</li>
+<li><strong>Default enterprise choice for complex documents (permissive license): Docling + RapidOCR (ONNX).</strong> At <code>~0.70 s/page</code> under an MIT license, with the best multi-page WER (<code>0.192</code>) and exact Markdown pipe tables across all three <code>sportkompas</code> tables, Docling covers most customer documents without a GPU. Keep workers warm to avoid paying the initial <code>TableFormer</code> startup per job, and budget ~2.5 GB RAM per worker.</li>
+<li><strong>High-volume local ingestion (check license first): LiteParse + <code>OCRia-nano-1.5</code>.</strong> At <code>~0.17 s/page</code> with 100% Dutch diacritic recall and raster map extraction, it is hard to beat on throughput—provided the Open RAIL-M revenue/funding threshold fits the deployment and your pipeline tolerates occasional HTML table fallbacks.</li>
+<li><strong>Hard visual layouts: <code>LightOnOCR-3-0.8B</code> (GGUF).</strong> Reserve a sub-1B VLM for pages heavy on flowcharts, dark callout boxes, complex multi-column layouts, or degraded scans. Run it on CPU in an async queue (or move it to Apple Silicon Metal / a small GPU if you need <code>&lt; 1 s/page</code>), and add a deterministic post-processor to strip <code>&lt;think&gt;</code> tags and normalize HTML tables to Markdown.</li>
+</ol>
+<p><strong>The production pattern to ship:</strong> start every document with <strong><code>pdf-inspector</code></strong> as your Tier 0 gate. Fast-exit clean, single-column native pages (<code>is_complex == False</code>) in ~20 ms/page; route complex multi-column and tabular pages (<code>is_complex == True</code>) through <strong>Docling + RapidOCR</strong> (or <strong>LiteParse</strong>) on CPU; and escalate visually dense or scanned pages (<code>pages_needing_ocr</code> / flowcharts / infographics) to <strong>LightOnOCR-3-0.8B</strong>. You get sub-second average throughput on commodity CPUs without letting merged table cells or scrambled columns into your vector store.</p>
+<h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://github.com/cast42/dutch-pdf-ocr-poc">Benchmark repository, ground truth, and evaluation scripts</a></li>
+<li><a href="https://github.com/firecrawl/pdf-inspector">Firecrawl pdf-inspector repository</a></li>
+<li><a href="https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5">LlamaIndex OCRia-nano-1.5 announcement</a></li>
+<li><a href="https://www.b3w.vlaanderen.be/files/Kennispunt/Bodembewerking/Bodemverdichting/Infofiche-Bodemverdichting-op-grasland-2.pdf">B3W Infofiche — Bodemverdichting bij grasland (PDF)</a></li>
+<li><a href="https://publicaties.vlaanderen.be/view-file/73798">Sport Vlaanderen — Factsheet SportKompas (PDF)</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+<h2 id="__comments">Comments</h2>
+
+<script src="https://giscus.app/client.js" data-repo="cast42/blog" data-repo-id="R_kgDOOJebsw" data-category="General" data-category-id="DIC_kwDOOJebs84CoLBb" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" crossorigin="anonymous" async="">
+    </script>
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight", "search.suggest", "header.autohide"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
