@@ -110,6 +110,18 @@ I handled it like any other unknown dependency. The benchmark pins one full comm
 
 For Dutch PDFs with tables or columns on a CPU, I'd still start with Docling, or with LiteParse if its license fits. LiteParse also beats Tesseract on both PDFs in both conditions, although the difference on the raster version of B3W is tiny.
 
+You don't have to send every page to the same tool. In the earlier post I used [pdf-inspector](https://github.com/firecrawl/pdf-inspector) to sort pages first. Adding Pleias to that setup, I'd route them like this:
+
+| Page | Tool | Why |
+| :--- | :--- | :--- |
+| Simple, with a text layer | pdf-inspector | Reads the text directly, in about 0.02 seconds per page |
+| Tables or columns, with a text layer | Docling | Got 244 of 245 table cells right on the raster PDFs, against 167 for LiteParse and 94 for Pleias |
+| Scanned | Docling for now | Pleias could later take scanned text without tables |
+
+It's tempting to put Pleias in the middle, between the simple and the complex pages. I wouldn't do that yet. Its score depends too much on how the page was rendered, and nothing in its output warns you when a table is wrong. To use it for scanned text, you'd first need a reliable way to spot the scans that contain tables. I only tested pdf-inspector's check for complex pages on PDFs with a text layer.
+
+This routing is my reading of the separate results. I haven't benchmarked the combination.
+
 I'll keep an eye on Pleias. A model this small that reads running Dutch text this well is worth another look, and a test on real scans would tell me more than these ten pages can.
 
 ## Links
