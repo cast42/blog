@@ -120,7 +120,7 @@ You don't have to send every page to the same tool. In the earlier post I used [
 
 It's tempting to put Pleias in the middle, between the simple and the complex pages. I wouldn't do that yet. Its score depends too much on how the page was rendered, and nothing in its output warns you when a table is wrong. To use it for scanned text, you'd first need a reliable way to spot the scans that contain tables. I only tested pdf-inspector's check for complex pages on PDFs with a text layer.
 
-This routing is my reading of the separate results. I haven't benchmarked the combination.
+This routing is my reading of the separate results. I have since tested the first two rows, and pdf-inspector can miss columns in Dutch PDFs: [Can a fast PDF parser decide when to call Docling?](../2026-12-23-routing-dutch-pdfs-pdf-inspector-docling/index.md)
 
 I'll keep an eye on Pleias. A model this small that reads running Dutch text this well is worth another look, and a test on real scans would tell me more than these ten pages can.
 

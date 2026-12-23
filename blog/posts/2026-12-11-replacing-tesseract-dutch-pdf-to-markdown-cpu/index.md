@@ -197,6 +197,8 @@ For forward deployed engineers, `pdf-inspector` is **not** a drop-in replacement
 
 **The production pattern to ship:** start every document with **`pdf-inspector`** as your Tier 0 gate. Fast-exit clean, single-column native pages (`is_complex == False`) in ~20 ms/page; route complex multi-column and tabular pages (`is_complex == True`) through **Docling + RapidOCR** (or **LiteParse**) on CPU; run scanned pages (`pages_needing_ocr`) through the OCR of the same two engines; and flag flowcharts and infographics for review, because no engine in this test reconstructed the flowchart logic. You get sub-second average throughput on commodity CPUs without letting merged table cells or scrambled columns into your vector store.
 
+I later tested this routing, and it is not safe for every document: [Can a fast PDF parser decide when to call Docling?](../2026-12-23-routing-dutch-pdfs-pdf-inspector-docling/index.md) shows that pdf-inspector can miss columns in Dutch PDFs without a warning.
+
 ## Links
 
 - [Follow-up: Can a 28M-parameter model replace Tesseract on Dutch PDFs?](../2026-12-23-pleias-ocr-dutch-pdf-cpu/index.md)
