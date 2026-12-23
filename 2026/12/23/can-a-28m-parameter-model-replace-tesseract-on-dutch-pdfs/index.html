@@ -1,0 +1,1163 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Pleias-OCR beats Tesseract on clean page images at almost twice the speed, then loses two tables and changes its answer when the same page is rendered differently.">
+      
+      
+      
+        <link rel="canonical" href="https://cast42.github.io/blog/2026/12/23/can-a-28m-parameter-model-replace-tesseract-on-dutch-pdfs/">
+      
+      
+        <link rel="prev" href="../can-a-fast-pdf-parser-decide-when-to-call-docling/">
+      
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Can a 28M-parameter model replace Tesseract on Dutch PDFs? - Blog of cast42</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#can-a-28m-parameter-model-replace-tesseract-on-dutch-pdfs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Blog of cast42" class="md-header__button md-logo" aria-label="Blog of cast42" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Blog of cast42
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Can a 28M-parameter model replace Tesseract on Dutch PDFs?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden="">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Blog of cast42" class="md-nav__button md-logo" aria-label="Blog of cast42" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Blog of cast42
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+    
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://cast42.github.io/blog/feed_rss_updated.xml" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RSS feed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2022/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2020/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2020
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categories
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Categories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/hello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#the-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The test
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-result-my-recommendation-stands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The result: my recommendation stands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-it-breaks-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where it breaks: tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pleias-against-tesseract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pleias against Tesseract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-same-page-a-different-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same page, a different answer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-code-from-a-model-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running code from a model repository
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-doesnt-tell-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this doesn't tell you
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-id-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What I'd use
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../.." class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"></path></svg>
+                        <time datetime="2026-12-23 00:00:00+00:00" class="md-ellipsis">Dec 23, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"></path></svg>
+                          <span class="md-ellipsis">
+                            
+                              6 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+  <nav class="md-tags">
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:docling" class="md-tag">docling</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:liteparse" class="md-tag">liteparse</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:markdown" class="md-tag">markdown</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:ocr" class="md-tag">ocr</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:pdf" class="md-tag">pdf</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:pleias" class="md-tag">pleias</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:python" class="md-tag">python</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:rag" class="md-tag">rag</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:tesseract" class="md-tag">tesseract</a>
+      
+    
+  </nav>
+
+
+
+<h1 id="can-a-28m-parameter-model-replace-tesseract-on-dutch-pdfs">Can a 28M-parameter model replace Tesseract on Dutch PDFs?<a class="headerlink" href="#can-a-28m-parameter-model-replace-tesseract-on-dutch-pdfs" title="Permanent link">¶</a></h1>
+<p><a href="https://huggingface.co/PleIAs/Pleias-OCR">Pleias-OCR</a> is an open OCR model with 28.3 million parameters and an MIT license. It turns a page image into Markdown and runs on a CPU. That makes it interesting for the problem in my <a href="../../11/replacing-tesseract-for-dutch-pdf-to-markdown-on-cpu-in-rag-pipelines/">earlier post on replacing Tesseract</a>: parsing Dutch PDFs on a customer's machine, without a GPU or a cloud API.</p>
+<p>So I added it to the same benchmark. On clean page images it made fewer errors than Tesseract and took about half the time. I still wouldn't switch to it yet.</p>
+<!-- more -->
+
+<h2 id="the-test">The test<a class="headerlink" href="#the-test" title="Permanent link">¶</a></h2>
+<p>I used the same two Flemish government PDFs as before: a 2-page factsheet on soil compaction (B3W) and an 8-page report on a sports programme (SportKompas). Both have a text layer, which some tools can read directly. To compare real OCR, I ran every tool under two conditions:</p>
+<ul>
+<li><strong>Native:</strong> the original PDFs, including their text layer.</li>
+<li><strong>Raster:</strong> copies in which every page is only an image, rendered at 200 DPI. These are clean renders, not real scans.</li>
+</ul>
+<p>Everything ran on the CPU of an Apple M4 Pro, with 4 threads where a tool lets you set that. Each pipeline had one warm-up run and three measured runs.</p>
+<p>The scores below are text WER: the share of words that are wrong, missing or added, after removing Markdown and table syntax. Lower is better. Text in the wrong order also counts as an error.</p>
+<p>I ran the experiment with Claude Code and wrote down the decision rules before looking at any Pleias score:</p>
+<ul>
+<li>Pleias replaces LiteParse for OCR if it has a lower text WER on both PDFs, finds at least 99% of the diacritics, and needs at most 0.5 seconds per page.</li>
+<li>Pleias challenges Docling if its text WER is within 0.02 on both PDFs and the SportKompas tables are correct.</li>
+<li>Otherwise, my earlier recommendation stands.</li>
+</ul>
+<h2 id="the-result-my-recommendation-stands">The result: my recommendation stands<a class="headerlink" href="#the-result-my-recommendation-stands" title="Permanent link">¶</a></h2>
+<p>These are the results on the raster PDFs. Time includes loading the model and rendering the pages.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Pipeline</th>
+<th style="text-align: right;">Text WER, B3W</th>
+<th style="text-align: right;">Text WER, SportKompas</th>
+<th style="text-align: right;">Seconds per page, B3W</th>
+<th style="text-align: right;">Seconds per page, SportKompas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Pleias-OCR</strong></td>
+<td style="text-align: right;"><strong>0.135</strong></td>
+<td style="text-align: right;">0.281</td>
+<td style="text-align: right;"><strong>0.39</strong></td>
+<td style="text-align: right;">0.31</td>
+</tr>
+<tr>
+<td style="text-align: left;">LiteParse</td>
+<td style="text-align: right;">0.309</td>
+<td style="text-align: right;"><strong>0.095</strong></td>
+<td style="text-align: right;">0.54</td>
+<td style="text-align: right;"><strong>0.18</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Docling</td>
+<td style="text-align: right;">0.319</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: right;">3.38</td>
+<td style="text-align: right;">1.24</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tesseract</td>
+<td style="text-align: right;">0.316</td>
+<td style="text-align: right;">0.331</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kreuzberg</td>
+<td style="text-align: right;">0.531</td>
+<td style="text-align: right;">0.353</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+</tbody>
+</table>
+<p>I left LightOnOCR out of this table, because it needs a GPU to be usable.</p>
+<p>On B3W, Pleias has less than half the errors of any other tool in the table. On SportKompas it falls well behind LiteParse and Docling. It passes the speed limit but fails the other requirements, so neither rule is met.</p>
+<p>One of those failures needs context. Pleias found 80% of the diacritics on SportKompas, but the reference text only has five. It missed one, in a small label on a map. Docling and Tesseract missed the same one.</p>
+<h2 id="where-it-breaks-tables">Where it breaks: tables<a class="headerlink" href="#where-it-breaks-tables" title="Permanent link">¶</a></h2>
+<p>SportKompas has three tables with numbers per province and year. This is the second one:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../../../../2026-12-23-pleias-ocr-dutch-pdf-cpu/sportkompas-table-2.png" data-title="Table 2 from the SportKompas report, with the number of participating municipalities per province from 2017 to 2024" data-desc-position="bottom"><img alt="Table 2 from the SportKompas report, with the number of participating municipalities per province from 2017 to 2024" src="../../../../2026-12-23-pleias-ocr-dutch-pdf-cpu/sportkompas-table-2.png"></a></p>
+<p>And this is how Pleias read its first rows:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1EE11 |    | 5   |      |    | 6  |   |   |    |    | — |
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>      | 7  | 655 | 6545 | 55 | 69 | 5 | 9 |    | 42 |
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>      | 65 | 20  |      | 60 |
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>STr   |    | 25  |      | 5  | 6  | 8 | 12 | 22 | 27 | 0 |
+</code></pre></div>
+<p>The province names are gone, rows have merged, and <code>6545</code> appears nowhere in the original. The third table loses its province column, so you can no longer tell which row belongs to which province. The first table is almost right: 66 of its 71 filled cells match.</p>
+<p>Over the three tables, Pleias got 94 of 245 filled cells right. Docling got 244.</p>
+<p>A wrong number like that is hard to notice later. If this goes into a search index, a language model can quote <code>6545</code> as if it were in the report.</p>
+<h2 id="pleias-against-tesseract">Pleias against Tesseract<a class="headerlink" href="#pleias-against-tesseract" title="Permanent link">¶</a></h2>
+<p>My rules didn't compare Pleias with Tesseract. I added this comparison after seeing the results, so treat it as an observation and not as a test I planned.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">PDF</th>
+<th style="text-align: right;">Text WER, Pleias</th>
+<th style="text-align: right;">Text WER, Tesseract</th>
+<th style="text-align: right;">Seconds per page, Pleias</th>
+<th style="text-align: right;">Seconds per page, Tesseract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Raster</td>
+<td style="text-align: left;">B3W</td>
+<td style="text-align: right;"><strong>0.135</strong></td>
+<td style="text-align: right;">0.316</td>
+<td style="text-align: right;"><strong>0.39</strong></td>
+<td style="text-align: right;">0.77</td>
+</tr>
+<tr>
+<td style="text-align: left;">Raster</td>
+<td style="text-align: left;">SportKompas</td>
+<td style="text-align: right;"><strong>0.281</strong></td>
+<td style="text-align: right;">0.331</td>
+<td style="text-align: right;"><strong>0.31</strong></td>
+<td style="text-align: right;">0.56</td>
+</tr>
+<tr>
+<td style="text-align: left;">Native</td>
+<td style="text-align: left;">B3W</td>
+<td style="text-align: right;">0.446</td>
+<td style="text-align: right;"><strong>0.316</strong></td>
+<td style="text-align: right;"><strong>0.40</strong></td>
+<td style="text-align: right;">0.73</td>
+</tr>
+<tr>
+<td style="text-align: left;">Native</td>
+<td style="text-align: left;">SportKompas</td>
+<td style="text-align: right;">0.334</td>
+<td style="text-align: right;"><strong>0.324</strong></td>
+<td style="text-align: right;"><strong>0.29</strong></td>
+<td style="text-align: right;">0.49</td>
+</tr>
+</tbody>
+</table>
+<p>Pleias is 1.7 to 2 times as fast in every case. On the raster PDFs it also makes fewer errors on both documents.</p>
+<p>The native rows are the surprise. Neither tool uses the text layer. Both get an image of the page, so the two conditions should score about the same. For Tesseract they do. For Pleias, the error on B3W more than triples, from 0.135 to 0.446.</p>
+<h2 id="the-same-page-a-different-answer">The same page, a different answer<a class="headerlink" href="#the-same-page-a-different-answer" title="Permanent link">¶</a></h2>
+<p>The only difference is how the image was made. A native page is rendered once. A raster page is rendered at 200 DPI, stored as an image, and then rendered again at the size the OCR tools receive. To a reader the pages look the same.</p>
+<p>For Pleias they are not. On the first page of B3W, it reads the numbered sections in the right order from the raster version. From the native version, it reads section 1, jumps to section 3 in the other column, and puts section 2 at the bottom of the page.</p>
+<p>The errors in single words move around too. The native version gives <code>Terranimo-tool</code> correctly, while the raster version turns it into <code>Ierrm_l</code>.</p>
+<p>This makes me careful with the good B3W score. A small change in the input was enough to lose the lead over Tesseract, and I can't predict which version of a page will go well.</p>
+<h2 id="running-code-from-a-model-repository">Running code from a model repository<a class="headerlink" href="#running-code-from-a-model-repository" title="Permanent link">¶</a></h2>
+<p>The Pleias quickstart downloads Python code together with the model and imports it. That code can do anything your own user account can do, and it can change with every new commit.</p>
+<p>I handled it like any other unknown dependency. The benchmark pins one full commit, and the code was read before it ran. The first run had network access and new processes blocked, and it worked without either. I'd do the same for any model that ships its own code, and I wrote more about this in <a href="../../../07/13/two-small-measures-to-reduce-python-supply-chain-risk/">my post on Python supply chain risk</a>.</p>
+<h2 id="what-this-doesnt-tell-you">What this doesn't tell you<a class="headerlink" href="#what-this-doesnt-tell-you" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>It's a small test.</strong> Ten pages from two PDFs can't show how these tools do in general.</li>
+<li><strong>There are no real scans.</strong> The page images have no skew, noise or stains.</li>
+<li><strong>I corrected the reference text after the first run.</strong> It had list numbers and dashes that aren't printed on the pages. I removed them and scored everything again. Every tool gave the same output as before, no text WER moved by more than 0.01, and the outcome of the rules didn't change.</li>
+</ul>
+<h2 id="what-id-use">What I'd use<a class="headerlink" href="#what-id-use" title="Permanent link">¶</a></h2>
+<p>For Dutch PDFs with tables or columns on a CPU, I'd still start with Docling, or with LiteParse if its license fits. LiteParse also beats Tesseract on both PDFs in both conditions, although the difference on the raster version of B3W is tiny.</p>
+<p>You don't have to send every page to the same tool. In the earlier post I used <a href="https://github.com/firecrawl/pdf-inspector">pdf-inspector</a> to sort pages first. Adding Pleias to that setup, I'd route them like this:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Page</th>
+<th style="text-align: left;">Tool</th>
+<th style="text-align: left;">Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Simple, with a text layer</td>
+<td style="text-align: left;">pdf-inspector</td>
+<td style="text-align: left;">Reads the text directly, in about 0.02 seconds per page</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tables or columns, with a text layer</td>
+<td style="text-align: left;">Docling</td>
+<td style="text-align: left;">Got 244 of 245 table cells right on the raster PDFs, against 167 for LiteParse and 94 for Pleias</td>
+</tr>
+<tr>
+<td style="text-align: left;">Scanned</td>
+<td style="text-align: left;">Docling for now</td>
+<td style="text-align: left;">Pleias could later take scanned text without tables</td>
+</tr>
+</tbody>
+</table>
+<p>It's tempting to put Pleias in the middle, between the simple and the complex pages. I wouldn't do that yet. Its score depends too much on how the page was rendered, and nothing in its output warns you when a table is wrong. To use it for scanned text, you'd first need a reliable way to spot the scans that contain tables. I only tested pdf-inspector's check for complex pages on PDFs with a text layer.</p>
+<p>This routing is my reading of the separate results. I have since tested the first two rows, and pdf-inspector can miss columns in Dutch PDFs: <a href="../can-a-fast-pdf-parser-decide-when-to-call-docling/">Can a fast PDF parser decide when to call Docling?</a></p>
+<p>I'll keep an eye on Pleias. A model this small that reads running Dutch text this well is worth another look, and a test on real scans would tell me more than these ten pages can.</p>
+<h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://huggingface.co/PleIAs/Pleias-OCR">Pleias-OCR on Hugging Face</a></li>
+<li><a href="https://github.com/cast42/dutch-pdf-ocr-poc">Benchmark repository</a></li>
+<li><a href="../../11/replacing-tesseract-for-dutch-pdf-to-markdown-on-cpu-in-rag-pipelines/">Replacing Tesseract for Dutch PDF-to-Markdown on CPU</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+<h2 id="__comments">Comments</h2>
+
+<script src="https://giscus.app/client.js" data-repo="cast42/blog" data-repo-id="R_kgDOOJebsw" data-category="General" data-category-id="DIC_kwDOOJebs84CoLBb" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" crossorigin="anonymous" async="">
+    </script>
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight", "search.suggest", "header.autohide"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

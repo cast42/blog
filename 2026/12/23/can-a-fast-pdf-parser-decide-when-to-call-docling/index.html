@@ -1,0 +1,1100 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Routing simple pages to pdf-inspector and the rest to Docling took 63% less time on ordinary Dutch PDFs, but it missed 5 of 14 complex pages in Dutch factsheets.">
+      
+      
+      
+        <link rel="canonical" href="https://cast42.github.io/blog/2026/12/23/can-a-fast-pdf-parser-decide-when-to-call-docling/">
+      
+      
+        <link rel="prev" href="../../13/what-the-printing-press-the-electric-motor-and-software-can-teach-us-about-ai/">
+      
+      
+        <link rel="next" href="../can-a-28m-parameter-model-replace-tesseract-on-dutch-pdfs/">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS feed" href="../../../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="RSS feed of updated content" href="../../../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Can a fast PDF parser decide when to call Docling? - Blog of cast42</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#can-a-fast-pdf-parser-decide-when-to-call-docling" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Blog of cast42" class="md-header__button md-logo" aria-label="Blog of cast42" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Blog of cast42
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Can a fast PDF parser decide when to call Docling?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden="">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Blog of cast42" class="md-nav__button md-logo" aria-label="Blog of cast42" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Blog of cast42
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+    
+  
+  
+    
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://cast42.github.io/blog/feed_rss_updated.xml" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RSS feed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2025
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2022/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2020/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2020
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categories
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Categories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/hello/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hello
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/world/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#the-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The router
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-1-a-better-score-with-worse-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 1: a better score with worse text
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-2-ordinary-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 2: ordinary documents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#test-3-pages-with-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test 3: pages with columns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-doesnt-tell-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this doesn't tell you
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-id-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What I'd use
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Links
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../.." class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"></path></svg>
+                        <time datetime="2026-12-23 00:00:00+00:00" class="md-ellipsis">Dec 23, 2026</time>
+                      </div>
+                    </li>
+                    
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"></path></svg>
+                          <span class="md-ellipsis">
+                            
+                              5 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+            
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+  
+
+
+  <nav class="md-tags">
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:docling" class="md-tag">docling</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:markdown" class="md-tag">markdown</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:ocr" class="md-tag">ocr</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:pdf" class="md-tag">pdf</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:pdf-inspector" class="md-tag">pdf-inspector</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:python" class="md-tag">python</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../../tags/#tag:rag" class="md-tag">rag</a>
+      
+    
+  </nav>
+
+
+
+<h1 id="can-a-fast-pdf-parser-decide-when-to-call-docling">Can a fast PDF parser decide when to call Docling?<a class="headerlink" href="#can-a-fast-pdf-parser-decide-when-to-call-docling" title="Permanent link">¶</a></h1>
+<p>In my posts on <a href="../../11/replacing-tesseract-for-dutch-pdf-to-markdown-on-cpu-in-rag-pipelines/">replacing Tesseract</a> and on <a href="../can-a-28m-parameter-model-replace-tesseract-on-dutch-pdfs/">Pleias-OCR</a> I gave the same advice: start every PDF with <a href="https://github.com/firecrawl/pdf-inspector">pdf-inspector</a>, keep its text for simple pages, and send the pages with tables or columns to <a href="https://github.com/docling-project/docling">Docling</a>. I had measured both tools separately, but never the combination.</p>
+<p>Now I have, in three tests. On ordinary Dutch documents routing took 63% less time than Docling alone. On Dutch factsheets with columns, it wrongly kept 5 of the 14 pages that needed Docling. So my advice now depends on the documents you have.</p>
+<!-- more -->
+
+<h2 id="the-router">The router<a class="headerlink" href="#the-router" title="Permanent link">¶</a></h2>
+<p>pdf-inspector reads the text layer of a PDF in about 0.02 seconds per page. It also reports which pages have tables, which have columns, and which need OCR. The router uses only those reports:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">What pdf-inspector reports</th>
+<th style="text-align: left;">What the router does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">The page needs OCR, or has no text</td>
+<td style="text-align: left;">Docling, with OCR on the full page</td>
+</tr>
+<tr>
+<td style="text-align: left;">The page has a table or columns</td>
+<td style="text-align: left;">Docling, with default settings</td>
+</tr>
+<tr>
+<td style="text-align: left;">None of these</td>
+<td style="text-align: left;">Keep the text from pdf-inspector</td>
+</tr>
+</tbody>
+</table>
+<p>I ran the tests with Claude Code. The routing rule was fixed before the first test and stayed the same in all three. Everything ran on the CPU of an Apple M4 Pro with 4 threads, and the times include loading the models.</p>
+<p>The risk is in the last row. If pdf-inspector doesn't notice the columns on a page, the router keeps its text, and nothing warns you.</p>
+<h2 id="test-1-a-better-score-with-worse-text">Test 1: a better score with worse text<a class="headerlink" href="#test-1-a-better-score-with-worse-text" title="Permanent link">¶</a></h2>
+<p>The first test used the two Flemish government PDFs from my earlier posts: a 2-page factsheet on soil compaction (B3W) and an 8-page report on a sports programme (SportKompas). For these I have a reference text, so I can calculate the text WER: the share of words that are wrong, missing or added. Lower is better.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Docling alone</th>
+<th style="text-align: right;">Routed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Text WER, B3W</td>
+<td style="text-align: right;">0.357</td>
+<td style="text-align: right;"><strong>0.291</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Text WER, SportKompas</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: right;"><strong>0.127</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Correct table cells, SportKompas</td>
+<td style="text-align: right;">244 of 245</td>
+<td style="text-align: right;">244 of 245</td>
+</tr>
+<tr>
+<td style="text-align: left;">Time for both PDFs</td>
+<td style="text-align: right;">9.05 s</td>
+<td style="text-align: right;"><strong>8.12 s</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That looks like a small win on every count. It met all three rules I had set in advance.</p>
+<p>Then I looked at the pages. The router had kept three of the ten pages from pdf-inspector, and two of those have two columns. On both, text from the two columns is mixed up. This is a piece of the B3W page:</p>
+<blockquote>
+<p>Weinig invloed op ondergrondverdichting (dieper hogere grasopbrengst dan 20 cm)</p>
+</blockquote>
+<p>The right column says that something has little effect on soil compaction "deeper than 20 cm". The words "hogere grasopbrengst", a higher grass yield, come from the left column.</p>
+<p>The lower error rate comes from exactly these two pages. Docling keeps the sentences on the B3W page intact, but it reads the columns in a different order than my reference text and leaves out the flowchart. Text WER punishes that harder than scrambled sentences. For a RAG pipeline I'd choose Docling's version.</p>
+<h2 id="test-2-ordinary-documents">Test 2: ordinary documents<a class="headerlink" href="#test-2-ordinary-documents" title="Permanent link">¶</a></h2>
+<p>Two PDFs full of columns and tables say little about ordinary documents. For the second test I took 20 public PDFs from the <a href="https://www.vlaamsparlement.be/">Flemish Parliament</a> with questions to the minister of mobility: 15 written questions and 5 reports of spoken questions, 320 pages in total. They were drawn at random within each type.</p>
+<p>Here the router does what I hoped for:</p>
+<ul>
+<li><strong>Time:</strong> about 25 seconds for all 20 PDFs, against 67 seconds for Docling alone. That is 63% less.</li>
+<li><strong>Pages kept from pdf-inspector:</strong> 265 of the 320.</li>
+<li><strong>Tables:</strong> all eight pages with a table went to Docling.</li>
+</ul>
+<p>The biggest gain is on documents in which every page is simple, because the router then never loads Docling. Eight of the 15 written questions were like that. Each took less than 0.01 seconds, against about a second with Docling.</p>
+<p>It isn't perfect. The router sent 35 simple pages to Docling without need, which only costs time. In a small trial before this test, it missed one of the two pages with a table.</p>
+<p>And none of the 320 pages has two columns of text. The weakness from the first test was still untested.</p>
+<h2 id="test-3-pages-with-columns">Test 3: pages with columns<a class="headerlink" href="#test-3-pages-with-columns" title="Permanent link">¶</a></h2>
+<p>For the last test I collected 15 public PDFs that are difficult on purpose, such as factsheets, briefings, a research paper and a folded brochure. Six are Dutch and nine are English. Claude labelled all 58 pages before I looked at what pdf-inspector made of them.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Dutch</th>
+<th style="text-align: right;">English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pages with columns or a table</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wrongly kept as simple</td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Time, Docling alone</td>
+<td style="text-align: right;">27.6 s</td>
+<td style="text-align: right;">29.4 s</td>
+</tr>
+<tr>
+<td style="text-align: left;">Time, routed</td>
+<td style="text-align: right;">18.9 s</td>
+<td style="text-align: right;">25.2 s</td>
+</tr>
+</tbody>
+</table>
+<p>On four of the six missed pages, text from different columns is mixed up. On one, a heading is separated from its text. The last one reads in the right order.</p>
+<p>Don't read too much into the Dutch time. Part of that gain comes from pages that should have gone to Docling.</p>
+<p>I don't think this shows that pdf-inspector has a problem with the Dutch language. Four of the five Dutch misses are in two factsheets from the same publisher, ILVO, so the layout is a more likely cause. I haven't tested that.</p>
+<h2 id="what-this-doesnt-tell-you">What this doesn't tell you<a class="headerlink" href="#what-this-doesnt-tell-you" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>The samples are small or picked by hand.</strong> The 15 PDFs with columns were chosen because they are difficult. The 5 in 14 is not an estimate for your documents.</li>
+<li><strong>Nobody has checked the page labels.</strong> Claude made them from images of the pages. Claude also judged the text of the missed pages.</li>
+<li><strong>Only the first test has a reference text.</strong> For the other two I can say where a page went and how long it took, but not how many words are wrong.</li>
+<li><strong>There are no real scans.</strong> The PDFs in tests 2 and 3 all have a text layer. In the first test I also tried copies with only page images. The router sent every page to Docling and saved no time.</li>
+</ul>
+<h2 id="what-id-use">What I'd use<a class="headerlink" href="#what-id-use" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Your documents</th>
+<th style="text-align: left;">What I'd do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Plain text, such as letters, questions and simple reports</td>
+<td style="text-align: left;">Route with pdf-inspector, and send flagged pages to Docling</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dutch documents that may have columns</td>
+<td style="text-align: left;">Docling alone</td>
+</tr>
+<tr>
+<td style="text-align: left;">Scans</td>
+<td style="text-align: left;">Docling alone, because routing saves nothing</td>
+</tr>
+</tbody>
+</table>
+<p>If you don't know what you'll get, I'd take Docling alone. A slow page costs you a second or so. A scrambled page ends up in your search index, and you won't notice until someone gets a strange answer.</p>
+<p>Try the router on your own documents before you trust it. Take the pages it calls simple and look at them next to the original. In my first test, three pages were enough to find the problem that the error rate had hidden.</p>
+<p>An extra check for columns could make routing safe for more documents. It should be built and tested on other pages than the ones I used here, or it will only prove that it works on these.</p>
+<h2 id="links">Links<a class="headerlink" href="#links" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://github.com/cast42/dutch-pdf-ocr-poc">Benchmark repository</a>, with the full reports on <a href="https://github.com/cast42/dutch-pdf-ocr-poc/blob/main/docs/routed-pipeline-experiment.md">test 1</a>, <a href="https://github.com/cast42/dutch-pdf-ocr-poc/blob/main/docs/parliament-router-test.md">test 2</a> and <a href="https://github.com/cast42/dutch-pdf-ocr-poc/blob/main/docs/column-router-test.md">test 3</a></li>
+<li><a href="../../11/replacing-tesseract-for-dutch-pdf-to-markdown-on-cpu-in-rag-pipelines/">Replacing Tesseract for Dutch PDF-to-Markdown on CPU</a></li>
+<li><a href="../can-a-28m-parameter-model-replace-tesseract-on-dutch-pdfs/">Can a 28M-parameter model replace Tesseract on Dutch PDFs?</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+<h2 id="__comments">Comments</h2>
+
+<script src="https://giscus.app/client.js" data-repo="cast42/blog" data-repo-id="R_kgDOOJebsw" data-category="General" data-category-id="DIC_kwDOOJebs84CoLBb" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" crossorigin="anonymous" async="">
+    </script>
+
+      
+    </article>
+  </div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight", "search.suggest", "header.autohide"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
